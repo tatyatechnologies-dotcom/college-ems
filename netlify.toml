@@ -1,0 +1,5 @@
+# Rollcall: build.py bundles src/ (CSS + JS) into the single-page app in dist/.
+# dist/ also holds the prebuilt gradient.js that the app loads at runtime.
+[build]
+  command = "npm run build"
+  publish = "dist"

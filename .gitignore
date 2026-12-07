@@ -11,3 +11,6 @@ web/next-env.d.ts
 web/.taste-skill/shots/
 gradient/node_modules/
 .claude/settings.local.json
+
+# Local Netlify folder
+.netlify
