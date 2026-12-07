@@ -1,0 +1,11 @@
+{
+ "page": "out/index.html",
+ "url": null,
+ "root": "out",
+ "kind": "software",
+ "category": "Staff attendance, leave and payroll software for colleges",
+ "primary": "Open the app",
+ "rounds": 3,
+ "start": "2026-12-07T10:56:43.446Z",
+ "by": "gate.mjs --start"
+}

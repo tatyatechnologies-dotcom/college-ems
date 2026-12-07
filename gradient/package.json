@@ -1,0 +1,21 @@
+{
+  "name": "rollcall-gradient",
+  "private": true,
+  "description": "Builds dist/gradient.js for Rollcall: ShaderGradient (MIT), react-three-fiber (MIT), liquid-glass-react (MIT) and a WebGL port of paper-design/liquid-logo (PolyForm Shield 1.0.0).",
+  "scripts": {
+    "build": "esbuild entry.jsx --bundle --minify --format=iife --target=es2019 --legal-comments=eof --define:process.env.NODE_ENV=\\\"production\\\" --outfile=../dist/gradient.js"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@shadergradient/react": "2.4.20",
+    "camera-controls": "2.9.0",
+    "liquid-glass-react": "1.1.1",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "three": "0.169.0",
+    "three-stdlib": "2.33.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0"
+  }
+}

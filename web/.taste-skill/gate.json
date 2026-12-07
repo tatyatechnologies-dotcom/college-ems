@@ -1,0 +1,528 @@
+{
+ "start": "2026-12-07T10:56:43.446Z",
+ "round": 2,
+ "idle": 0,
+ "errors": 0,
+ "status": "pass",
+ "history": [
+  {
+   "at": "2026-12-07T12:34:49.200Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 2,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-07T12:38:20.747Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 1,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-07T12:44:29.364Z",
+   "mode": "manual",
+   "status": "pass",
+   "fails": 0,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "out/index.html",
+  "url": null,
+  "root": "out",
+  "kind": "software",
+  "category": "Staff attendance, leave and payroll software for colleges",
+  "primary": "Open the app",
+  "rounds": 3,
+  "start": "2026-12-07T10:56:43.446Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "cb751a8d99906d4f:0b1dcac6",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "fe3bd47966faeb7a",
+ "page": "out/index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "container-edges",
+    "where": "section#hosting > div.mo-io__stage",
+    "msg": "a child of section 7 beside its .wrap is no valid background layer: not img, picture, video or canvas; does not span the screen from 0 to 1440px; z-index 20, not 0 (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "section#hosting > div.mo-io__stage"
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "empty-visual",
+    "where": "div.grid.fill > div.frame.frame--lit > div.dg > svg.dg-svg",
+    "msg": "the picture shows nothing here: 99% of it is one colour (#dee3db) (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "flush",
+    "where": "section#hosting > div.mo-io__stage > div.mo-io__cover",
+    "msg": "its first line sits 17px under the top edge of section#hosting, where the ground changes",
+    "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav",
+    "where": "header.nav > div.wrap.nav__bar > a.nav__logo \"R Rollcall\"",
+    "msg": "the nav is lopsided: its first item starts 7px inside the content's edge (80px), while its last ends on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "overlap-text",
+    "where": "div.stage.stage--fade-br > div.at-corner.to-edge > div.ui.ui-doc > aside.ui-doc__note.ui-panel \"Check Shift taken from Shifts & Roster. \"",
+    "msg": "inside div.ui.ui-doc, a box sits on the mock's own text and hides it mid-line (\"This is to certify that Farhan\")",
+    "fix": "move the box off the text (or the text off the box)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.rc-card.rc-card--req > div.rc-req:nth-of-type(3) > span.rc-req__mid > span:nth-of-type(2) \"“Paper presentation at national physics \"",
+    "msg": "shortened with an ellipsis (and 2 more like it: \"Fix attendance, 5 Dec\", \"Salary advance, ₹8,000\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "tr:nth-of-type(5) > td:nth-of-type(1) > span.rc-person > span.rc-av \"KB\"",
+    "msg": "cut 8px at the bottom by the overflow of section#dashboard > div.wrap > div.ui.app: a fragment run out through its panel's edge",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "table.rc-t > tbody > tr:nth-of-type(5) > td.rc-hide-s:nth-of-type(2) \"9:47 AM\"",
+    "msg": "cut 10px at the bottom by the overflow of section#dashboard > div.wrap > div.ui.app > div.rc-pane: a fragment run out through its panel's edge (and 2 more like it: \"–\", \"Late\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.ui-win__body > div.ui-win__main > div.ui-win__cols > span:nth-of-type(4) \"Sent\"",
+    "msg": "cut 23px at the right by the overflow of section#leave > div.wrap > div.grid.fill > div.frame.frame--split: a fragment run out through its panel's edge (and 1 more like it: \"40m\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "p.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) > span.mo-cr__strip > span:nth-of-type(2) \"2\"",
+    "msg": "cut 42px at the bottom by the overflow of div.grid:nth-of-type(3) > div.span-3:nth-of-type(1) > p.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) (inside a held section or scroll scene, whose motion --quick does not check) (and 14 more like it: \"3\", \"2\", \"6\", \"1\", ...)",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#payroll > div.wrap > div.grid:nth-of-type(3) \"1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 \"",
+    "msg": "starts an animation (1.4 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-cr__strip (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#hosting \"Rollcall runs on your own server. One No\"",
+    "msg": "starts \"color\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver) on div.dg-node.dg-node--pill:nth-of-type(2) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#office \"Staff letters, ID cards and reports. Eac\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-headings",
+    "where": "div.group > div.grid > article.card.card--row:nth-of-type(1) > h3 \"Drafts letters with AI\"",
+    "msg": "the card title \"Drafts letters with AI\" names no product, part, place or section (3 card titles like it) (and 2 more like it: \"Copies six reports\", \"Gives each role its righ\")",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "contrast",
+    "where": "div.dg > div.dg-nodes > div.dg-node.dg-node--core-pill > span.dg-label \"Rollcall\"",
+    "msg": "body text over a effect reads at 2.7:1 at its worst tenth (needs 4.5:1) (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "text-contrast",
+    "where": "li.ui-note:nth-of-type(3) > span.ui-note__text > span.ui-note__title > time \"5m\"",
+    "msg": "13 lines of text in drawn mocks read under 4.5:1 (5 colour pairs), the worst \"5m\" in #dedddd on #fffdff at 1.34:1",
+    "fix": "lift the mocks' muted text (labels, meta, initials) to 4.5:1 on their own panel, or set it larger",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "busy-ground",
+    "where": "td:nth-of-type(1) > span.rc-person > span:nth-of-type(2) > b \"Deepa Fernandes\"",
+    "msg": "text over a detailed part of a picture (its ground changes by 1.4 L* from one pixel to the next under the words) (and 13 more like it: \"–\", \"–\", \"On leave\", \"–\", ...)",
+    "fix": "move the text to a calm part of the picture, or put it on a panel",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "busy-ground",
+    "where": "p.t-stat.mo-cr > span.mo-cr__col:nth-of-type(3) > span.mo-cr__strip > span:nth-of-type(16) \"0\"",
+    "msg": "text over a busy part of a effect (its luminance varies by 0.15 under the words) (inside a held section or scroll scene, whose motion --quick does not check) (and 10 more like it: \"5\", \"5\", \"7\", \"0\", ...)",
+    "fix": "move the text to a calm part of the picture, or put it on a panel",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#office / section#hosting",
+    "msg": "89px between these sections, -53% against the median 188px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#dashboard / section#punches",
+    "msg": "uneven space at the edge of a band: 72px outside its edge, 116px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#punches / section#leave",
+    "msg": "uneven space at the edge of a band: 116px outside its edge, 72px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#hosting / footer#contact",
+    "msg": "uneven space at the edge of a band: 72px outside its edge, 116px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Open the app\"",
+    "msg": "\"Open the app\" goes to /app, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "header.nav > div.wrap.nav__bar > a.nav__logo \"R Rollcall\"",
+    "msg": "\"R Rollcall\" opens a section headed \"College staff attendance and payroll\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(1) > a.nav__link \"Product\"",
+    "msg": "\"Product\" opens a section headed \"Today’s staff on one screen\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__item:nth-of-type(1) > div.nav__menu > div.wrap.grid > a.menu-card.span-3 \"Announcement · Write with AICollege clos\"",
+    "msg": "\"Announcement · Write with AICollege clos\" opens a section headed \"Staff letters, ID cards and reports. Each office s\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(3) > a.nav__link \"Hosting\"",
+    "msg": "\"Hosting\" opens a section headed \"Rollcall runs on your own server. One Node process\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "div.rc-cols > div.rc-card.rc-card--req > div.rc-req:nth-of-type(5) > span.rc-av \"SK\"",
+    "msg": "4 lines of div.ui.ui-rcmain fade out under its edge (\"SK\", \"Salary advance · ₹8,00\", \"Decline\"): drawn at a fraction of #ffffff on #5a6270, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "div.dg > div.dg-nodes > div.dg-node.dg-node--pill:nth-of-type(3) > span.dg-label \"Terminals\"",
+    "msg": "2 lines of div.frame.frame--lit fade out under its edge (\"Terminals\", \"IFSC lookup\"): drawn at a fraction of #262d24 on #ffffff, half-erased (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "header.nav",
+    "msg": "the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "visual-caption",
+    "where": "div.ui.ui-panel > div.ui-stat__chart > div.ui-stat__axis > span:nth-of-type(1) \"Nov 2\"",
+    "msg": "a muted 13px line of 1 row sits 8px under the drawing (svg): it reads as a caption: \"Nov 2\"; no caption or description under any image, render or visual (house rule)",
+    "fix": "take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "share-meta",
+    "where": "head",
+    "msg": "the head lacks og:image: a shared link shows no picture or title of its own",
+    "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"open the app\"",
+    "msg": "\"open the app\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "container-edges",
+    "where": "section#hosting > div.mo-io__stage > div.mo-io__cover",
+    "msg": "a box runs 17-1422px, outside the container lines of section 7 at 80-1360px: full width is for background layers and grounds only (it is in a scroll scene: told as a WARN) (SR-6)",
+    "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "overlap-text",
+    "where": "div.stage.stage--fade-br > div.at-corner.to-edge > div.ui.ui-doc > aside.ui-doc__note.ui-panel \"Filled in Post and department come from \"",
+    "msg": "inside div.ui.ui-doc, a box sits on the mock's own text and hides it mid-line (\"Letter · Write with AI\") (and 1 more like it: \"Post and department come\")",
+    "fix": "move the box off the text (or the text off the box)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.ui.ui-notify > ul.ui-notify__list > li.ui-note:nth-of-type(2) > span.ui-avatar.ui-note__av \"KB\"",
+    "msg": "cut 6px at the top by the overflow of div.group > div.grid > article.card.card--row:nth-of-type(1) > div.panel: a fragment run out through its panel's edge (and 2 more like it: \"Kavita Bhosale punched i\", \"2m\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.rc-slip__cols > div.rc-slip__col:nth-of-type(1) > div.rc-slip__row:nth-of-type(2) > span:nth-of-type(1) \"HRA\"",
+    "msg": "cut 5px at the bottom by the overflow of section#payroll > div.wrap > div.frame.frame--lit: a fragment run out through its panel's edge (and 1 more like it: \"₹3,400\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#leave \"Leave and approvals in one queue\"",
+    "msg": "pictures, effects and mocks cover 24% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-styles",
+    "where": "div.wrap > div.hero-text > div.hero__c > a.pill \"Self-hosted\"",
+    "msg": "on the phone 2 buttons run the full width of their column, but  \"Self-hosted\" is 96px of 342px: one action in two sizes",
+    "fix": "give every button the same width rule on the phone: all full width, or all at their own width",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "text-contrast",
+    "where": "div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(6) > span.ui-win__st \"Approved\"",
+    "msg": "3 lines of text in drawn mocks read under 4.5:1 (2 colour pairs), the worst \"Approved\" in #868686 on #f8f8f8 at 3.43:1",
+    "fix": "lift the mocks' muted text (labels, meta, initials) to 4.5:1 on their own panel, or set it larger",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "busy-ground",
+    "where": "td:nth-of-type(1) > span.rc-person > span:nth-of-type(2) > b \"Kavita Bhosale\"",
+    "msg": "text over a detailed part of a picture (its ground changes by 1.5 L* from one pixel to the next under the words) (and 25 more like it: \"Associate Professor\", \"Late\", \"Ganesh Thorat\", \"Accounts Officer\", ...)",
+    "fix": "move the text to a calm part of the picture, or put it on a panel",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "ul.ui-toggles__list > li.ui-tg:nth-of-type(1) > span.ui-tg__text > span.ui-tg__sub \"Geofence 150 m\"",
+    "msg": "a line of div.ui.ui-panel fades out under its edge (\"Geofence 150 m\"): drawn at a fraction of #31382f on #fffdff, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "visual-empty",
+    "where": "div.at-corner > div.ui.ui-panel > div.ui-stat__chart > svg.ui-stat__svg \"drawing (svg)\"",
+    "msg": "the drawing (svg) is nearly empty at 390px: 2 colours in its 234x120px, 86.6% one colour (a thin line drawing or a logo can be this plain: look at it)",
+    "fix": "make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 156,
+   "layout": 5
+  }
+ },
+ "open": [],
+ "waived": [
+  {
+   "check": "container-edges",
+   "where": "section#hosting > div.mo-io__stage",
+   "msg": "a child of section 7 beside its .wrap is no valid background layer: not img, picture, video or canvas; does not span the screen from 0 to 1440px; z-index 20, not 0 (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "section#hosting > div.mo-io__stage"
+   ],
+   "reason": "the stage is built by the dealt iris-opens moment itself (kit moments/iris-opens/moment.js, unedited); the host section is marked up exactly as its header comment shows, and the stage stays inside the section"
+  }
+ ],
+ "warnCount": 42,
+ "at": "2026-12-07T12:44:29.364Z"
+}

@@ -1,0 +1,25 @@
+{
+ "palettes": [
+  "mint-pink-accounts"
+ ],
+ "types": [
+  "instrument"
+ ],
+ "dealt": [
+  "instrument",
+  "gabarito",
+  "geist"
+ ],
+ "moments": [
+  {
+   "id": "iris-opens",
+   "at": "2026-12-07T10:57:15.593Z",
+   "seed": "7b32c057"
+  },
+  {
+   "id": "counter-rolls",
+   "at": "2026-12-07T10:57:15.593Z",
+   "seed": "7b32c057"
+  }
+ ]
+}

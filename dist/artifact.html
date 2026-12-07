@@ -1,0 +1,1715 @@
+<title>Rollcall</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one-screen app. Translucent sidebar on the left, a scrolling main column with a
+   frosted top bar, content in soft white cards on a cool grey ground. Sheets slide in from the right. */
+:root {
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --surface-2: #f9f9fb;
+  --sidebar: rgba(240, 240, 244, 0.78);
+  --bar: rgba(245, 245, 247, 0.76);
+  --fg: #1d1d1f;
+  --fg-2: #515154;
+  --fg-3: #6a6a6f;
+  --placeholder: #636366;
+  --line: rgba(0, 0, 0, 0.09);
+  --line-2: rgba(0, 0, 0, 0.05);
+  --fill: rgba(118, 118, 128, 0.12);
+  --fill-2: rgba(118, 118, 128, 0.2);
+  --accent: #1f6b3a;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(31, 107, 58, 0.1);
+  --accent-ink: #185a30;
+  --green: #137a34;
+  --green-soft: rgba(52, 199, 89, 0.16);
+  --orange: #b25000;
+  --orange-soft: rgba(255, 159, 10, 0.18);
+  --red: #d70015;
+  --red-soft: rgba(255, 59, 48, 0.13);
+  --purple: #7d3aa8;
+  --purple-soft: rgba(175, 82, 222, 0.14);
+  --teal: #00727d;
+  --teal-soft: rgba(48, 176, 199, 0.16);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 24px 80px rgba(0, 0, 0, 0.22);
+  --scrim: rgba(0, 0, 0, 0.28);
+  --switch-on: #34c759;
+  --knob: #ffffff;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --r-lg: 20px;
+  --r-md: 14px;
+  --r-sm: 10px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #000000; --surface: #1c1c1e; --surface-2: #232326; --sidebar: rgba(28, 28, 30, 0.78); --bar: rgba(0, 0, 0, 0.7);
+    --fg: #f5f5f7; --fg-2: #c7c7cc; --fg-3: #98989d; --placeholder: #98989d; --line: rgba(255, 255, 255, 0.12); --line-2: rgba(255, 255, 255, 0.07);
+    --fill: rgba(118, 118, 128, 0.24); --fill-2: rgba(118, 118, 128, 0.36);
+    --accent: #2a8a4e; --accent-fg: #ffffff; --accent-soft: rgba(63, 174, 104, 0.2); --accent-ink: #7fd4a0;
+    --green: #30d158; --green-soft: rgba(48, 209, 88, 0.18); --orange: #ff9f0a; --orange-soft: rgba(255, 159, 10, 0.2);
+    --red: #ff6961; --red-soft: rgba(255, 69, 58, 0.2); --purple: #da8fff; --purple-soft: rgba(191, 90, 242, 0.22);
+    --teal: #64d2ff; --teal-soft: rgba(100, 210, 255, 0.18);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.3); --shadow-lg: 0 24px 80px rgba(0, 0, 0, 0.7);
+    --scrim: rgba(0, 0, 0, 0.55); --switch-on: #30d158; --knob: #ffffff; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #000000; --surface: #1c1c1e; --surface-2: #232326; --sidebar: rgba(28, 28, 30, 0.78); --bar: rgba(0, 0, 0, 0.7);
+  --fg: #f5f5f7; --fg-2: #c7c7cc; --fg-3: #98989d; --placeholder: #98989d; --line: rgba(255, 255, 255, 0.12); --line-2: rgba(255, 255, 255, 0.07);
+  --fill: rgba(118, 118, 128, 0.24); --fill-2: rgba(118, 118, 128, 0.36);
+  --accent: #2a8a4e; --accent-fg: #ffffff; --accent-soft: rgba(63, 174, 104, 0.2); --accent-ink: #7fd4a0;
+  --green: #30d158; --green-soft: rgba(48, 209, 88, 0.18); --orange: #ff9f0a; --orange-soft: rgba(255, 159, 10, 0.2);
+  --red: #ff6961; --red-soft: rgba(255, 69, 58, 0.2); --purple: #da8fff; --purple-soft: rgba(191, 90, 242, 0.22);
+  --teal: #64d2ff; --teal-soft: rgba(100, 210, 255, 0.18);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.3); --shadow-lg: 0 24px 80px rgba(0, 0, 0, 0.7);
+  --scrim: rgba(0, 0, 0, 0.55); --switch-on: #30d158; --knob: #ffffff; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body, #app { height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 14px; line-height: 1.45;
+  -webkit-font-smoothing: antialiased; letter-spacing: -0.006em; overflow: hidden;
+}
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, h4, p { margin: 0; }
+h1, h2, h3 { text-wrap: balance; letter-spacing: -0.022em; }
+p { text-wrap: pretty; }
+:root { accent-color: var(--accent); caret-color: var(--accent); }
+::selection { background: color-mix(in srgb, var(--accent) 26%, transparent); }
+::placeholder { color: var(--placeholder); opacity: 1; }
+* { scrollbar-width: thin; scrollbar-color: var(--fill-2) transparent; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+svg.ic { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- shell ---------- */
+.app { height: 100%; display: grid; grid-template-columns: 252px minmax(0, 1fr); }
+.sidebar {
+  background: var(--sidebar); backdrop-filter: saturate(180%) blur(24px); -webkit-backdrop-filter: saturate(180%) blur(24px);
+  border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0;
+  padding: 14px 10px 12px max(10px, env(safe-area-inset-left, 0px));
+}
+.brand { display: flex; align-items: center; gap: 10px; padding: 6px 8px 14px; }
+.brand-mark {
+  width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; color: #fff; flex: none;
+  background: linear-gradient(160deg, #3f9a5f, #1a5c33); box-shadow: 0 2px 6px rgba(26, 92, 51, 0.35);
+}
+.brand-mark svg { width: 19px; height: 19px; stroke: #fff; stroke-width: 2; }
+.brand b { display: block; font-size: 15px; font-weight: 650; letter-spacing: -0.02em; }
+.brand span { display: block; font-size: 11.5px; color: var(--fg-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 160px; }
+.nav { flex: 1; overflow-y: auto; min-height: 0; display: flex; flex-direction: column; gap: 1px; padding-right: 2px; }
+.nav-label { font-size: 11px; font-weight: 600; color: var(--fg-3); padding: 14px 10px 5px; letter-spacing: 0.02em; }
+.nav a {
+  display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 9px; color: var(--fg); text-decoration: none;
+  font-size: 13.5px; font-weight: 500;
+}
+.nav a svg { color: var(--accent); }
+.nav a.on { background: var(--accent); color: var(--accent-fg); }
+.nav a.on svg { color: var(--accent-fg); }
+.nav a .count { margin-left: auto; font-size: 11.5px; font-weight: 600; background: var(--fill-2); border-radius: 20px; padding: 0 7px; min-width: 20px; text-align: center; }
+.nav a.on .count { background: var(--accent-fg); color: var(--accent-ink); }
+.side-foot { border-top: 1px solid var(--line); margin-top: 8px; padding: 10px 6px 0; display: flex; align-items: center; gap: 10px; }
+.side-foot .who { min-width: 0; flex: 1; }
+.side-foot .who b { display: block; font-size: 13px; font-weight: 600; }
+.side-foot .who span { font-size: 11.5px; color: var(--fg-3); }
+
+.main { min-width: 0; min-height: 0; overflow-y: auto; overflow-x: hidden; position: relative; scroll-behavior: smooth; }
+.topbar {
+  position: sticky; top: 0; z-index: 20; background: var(--bar); backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid transparent;
+  transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+  display: flex; align-items: center; gap: 10px; padding-block: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.topbar .crumb { font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out); }
+.topbar.scrolled { border-bottom-color: var(--line); }
+.topbar:not(.scrolled) { background: color-mix(in srgb, var(--bar) 60%, transparent); }
+@media (min-width: 821px) { .topbar.has-title:not(.title-up) .crumb { opacity: 0; transform: translateY(6px); } }
+.topbar .grow { flex: 1; min-width: 0; }
+.btn.menu-btn { display: none; }
+.search { position: relative; width: min(280px, 34vw); }
+.search svg { position: absolute; left: 9px; top: 50%; transform: translateY(-50%); color: var(--fg-3); width: 15px; height: 15px; }
+.search input { width: 100%; height: 32px; border-radius: 9px; border: 0; background: var(--fill); padding: 0 10px 0 30px; font-size: 13.5px; }
+.search-pop {
+  position: absolute; top: 38px; right: 0; width: min(340px, 86vw); background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r-md); box-shadow: var(--shadow-lg); padding: 6px; z-index: 40; max-height: 60vh; overflow: auto;
+}
+.search-pop button { display: flex; gap: 10px; align-items: center; width: 100%; text-align: left; border: 0; background: none; padding: 7px 8px; border-radius: 8px; }
+.search-pop small { color: var(--fg-3); display: block; }
+.content {
+  padding-block: 22px 56px; max-width: 1320px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 18px;
+}
+@media (min-width: 900px) { .content, .topbar { padding-left: 28px; padding-right: 28px; } }
+.page-head { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.page-head h1 { font-size: 30px; font-weight: 700; line-height: 1.12; }
+.page-head p { color: var(--fg-3); font-size: 14px; margin-top: 3px; }
+.page-head .actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+/* ---------- controls ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 980px;
+  border: 0; background: var(--fill); font-weight: 550; font-size: 13.5px; white-space: nowrap; transition: transform 0.14s var(--ease-out), filter 0.14s var(--ease-out), background-color 0.14s var(--ease-out);
+}
+.btn:active { transform: scale(0.97); transition-duration: 0.06s; }
+.btn.primary { background: var(--accent); color: var(--accent-fg); }
+.btn.tint { background: var(--accent-soft); color: var(--accent-ink); }
+.btn.danger { background: var(--red-soft); color: var(--red); }
+.btn.good { background: var(--green-soft); color: var(--green); }
+.btn.sm { height: 28px; padding: 0 11px; font-size: 12.5px; }
+.btn.icon { width: 34px; padding: 0; }
+.btn.icon.sm { width: 28px; }
+.btn[disabled] { opacity: 0.45; pointer-events: none; }
+.btn svg.ic { width: 16px; height: 16px; }
+.seg { display: inline-flex; background: var(--fill); border-radius: 10px; padding: 2px; gap: 0; max-width: 100%; overflow-x: auto; }
+.seg button { border: 0; background: none; padding: 5px 13px; border-radius: 8px; font-size: 13px; font-weight: 550; color: var(--fg); white-space: nowrap; }
+.seg button.on { background: var(--surface); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14), 0 0 0 0.5px var(--line); }
+input.inp, select.inp, textarea.inp {
+  height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); padding: 0 10px; font-size: 13.5px; min-width: 0; max-width: 100%;
+}
+textarea.inp { height: auto; padding: 8px 10px; resize: vertical; width: 100%; }
+select.inp { padding-right: 26px; }
+.inp:focus { outline: 3px solid var(--accent-soft); border-color: var(--accent); }
+.switch { position: relative; display: inline-block; width: 42px; height: 25px; flex: none; }
+.switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 1; width: 100%; height: 100%; }
+.switch i { position: absolute; inset: 0; background: var(--fill-2); border-radius: 20px; transition: background-color 0.2s var(--ease-out); }
+.switch i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 21px; height: 21px; border-radius: 50%; background: var(--knob); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25); transition: transform 0.22s var(--ease-out); }
+.switch input:checked + i { background: var(--switch-on); }
+.switch input:checked + i::after { transform: translateX(17px); }
+.switch input:focus-visible + i { outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 2px; }
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.toolbar .grow { flex: 1; }
+.chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); border-radius: 980px; padding: 4px 12px; font-size: 13px; font-weight: 500; }
+.chip.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+.chip b { font-variant-numeric: tabular-nums; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--fg-3); flex: none; display: inline-block; }
+.dot.g { background: #34c759; } .dot.o { background: #ff9f0a; } .dot.r { background: #ff453a; } .dot.b { background: var(--accent); } .dot.p { background: #af52de; }
+
+/* ---------- surfaces ---------- */
+.card { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow); min-width: 0; }
+.card-head { display: flex; align-items: center; gap: 10px; padding: 16px 18px 10px; flex-wrap: wrap; }
+.card-head h2 { font-size: 17px; font-weight: 650; }
+.card-head .sub { color: var(--fg-3); font-size: 12.5px; }
+.card-head .right { margin-left: auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.card-body { padding: 4px 18px 18px; }
+.grid { display: grid; gap: 18px; }
+.cols-2 { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
+.cols-eq { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border-radius: 18px; box-shadow: var(--shadow); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; border: 0; text-align: left; }
+.tile .k { display: flex; align-items: center; gap: 7px; color: var(--fg-2); font-size: 12.5px; font-weight: 550; }
+.tile .k .badge { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; }
+.tile .k .badge svg { width: 15px; height: 15px; }
+.tile .v { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tile .s { font-size: 12px; color: var(--fg-3); }
+.tile.zero .v { color: var(--fg-3); }
+.bg-b { background: var(--accent-soft); color: var(--accent-ink); } .bg-g { background: var(--green-soft); color: var(--green); }
+.bg-o { background: var(--orange-soft); color: var(--orange); } .bg-r { background: var(--red-soft); color: var(--red); }
+.bg-p { background: var(--purple-soft); color: var(--purple); } .bg-t { background: var(--teal-soft); color: var(--teal); }
+.bg-n { background: var(--fill); color: var(--fg-2); }
+.pill { display: inline-flex; align-items: center; gap: 5px; border-radius: 980px; padding: 2px 9px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.avatar { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 12px; font-weight: 650; flex: none; letter-spacing: 0; }
+.avatar.lg { width: 60px; height: 60px; font-size: 21px; }
+.person { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.person b { display: block; font-weight: 600; font-size: 13.5px; white-space: nowrap; }
+.person small { display: block; color: var(--fg-3); font-size: 12px; white-space: nowrap; }
+.muted { color: var(--fg-3); }
+.empty { text-align: center; color: var(--fg-3); padding: 34px 16px; font-size: 13.5px; }
+
+/* ---------- tables ---------- */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 0 0 var(--r-lg) var(--r-lg); }
+.table-wrap.fade-r { -webkit-mask-image: linear-gradient(to left, transparent, #000 44px); mask-image: linear-gradient(to left, transparent, #000 44px); }
+.table-wrap.fade-l.fade-r { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); }
+table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+table.t th { text-align: left; font-size: 12px; font-weight: 600; color: var(--fg-3); padding: 9px 12px; white-space: nowrap; border-bottom: 1px solid var(--line); background: var(--surface); letter-spacing: 0.01em; }
+table.t td { padding: 10px 12px; border-bottom: 1px solid var(--line-2); vertical-align: middle; white-space: nowrap; }
+table.t th:first-child, table.t td:first-child { padding-left: 18px; }
+table.t th:last-child, table.t td:last-child { padding-right: 18px; }
+table.t tr:last-child td { border-bottom: 0; }
+table.t tbody tr.click { cursor: pointer; }
+table.t .r { text-align: right; font-variant-numeric: tabular-nums; }
+table.t .c { text-align: center; }
+table.t th .th-sub { display: block; font-size: 11px; font-weight: 500; color: var(--fg-3); }
+table.t tfoot td { font-weight: 650; border-top: 1px solid var(--line); background: var(--surface-2); }
+table.t .stick { position: sticky; left: 0; background: var(--surface); z-index: 1; box-shadow: 1px 0 0 var(--line-2); }
+.list-row { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line-2); min-width: 0; }
+.list-row:last-child { border-bottom: 0; }
+.list-row .mid { flex: 1; min-width: 0; }
+.list-row .mid b { display: block; font-weight: 600; }
+.list-row .mid span { display: block; color: var(--fg-3); font-size: 12.5px; overflow-wrap: anywhere; }
+
+/* ---------- muster / roster ---------- */
+.muster td, .muster th { padding: 5px 3px !important; text-align: center; min-width: 30px; }
+.muster td.stick, .muster th.stick { text-align: left; padding: 6px 12px 6px 18px !important; min-width: 190px; }
+.mc { width: 26px; height: 26px; border-radius: 7px; display: inline-grid; place-items: center; font-size: 10.5px; font-weight: 700; border: 0; padding: 0; }
+.wk { display: inline-flex; gap: 3px; }
+.wk button { width: 24px; height: 24px; border-radius: 50%; border: 0; font-size: 10.5px; font-weight: 700; background: var(--fill); color: var(--fg-3); padding: 0; }
+.wk button.on { background: var(--fg); color: var(--bg); }
+.bar-track { height: 8px; border-radius: 8px; background: var(--fill); overflow: hidden; flex: 1; min-width: 40px; }
+.bar-track i { display: block; height: 100%; border-radius: 8px; background: var(--accent); }
+
+/* ---------- sheet + toast ---------- */
+.scrim { position: fixed; inset: 0; background: var(--scrim); z-index: 50; opacity: 0; pointer-events: none; transition: opacity 0.2s var(--ease-out); }
+.scrim.on { opacity: 1; pointer-events: auto; transition-duration: 0.3s; }
+.sheet {
+  position: fixed; top: 10px; right: 10px; bottom: 10px; width: min(520px, calc(100vw - 20px)); background: var(--surface); z-index: 60;
+  border-radius: 22px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; transform: translateX(calc(100% + 30px));
+  transition: transform 0.24s var(--ease-drawer), visibility 0s linear 0.24s; overflow: hidden; visibility: hidden;
+}
+.sheet.wide { width: min(760px, calc(100vw - 20px)); }
+.sheet.on { transform: none; visibility: visible; transition: transform 0.36s var(--ease-drawer), visibility 0s; }
+.sheet-head { display: flex; align-items: center; gap: 10px; padding: 16px 18px 12px; border-bottom: 1px solid var(--line-2); }
+.sheet-head h2 { font-size: 18px; font-weight: 650; flex: 1; min-width: 0; }
+.sheet-body { flex: 1; overflow-y: auto; padding: 16px 18px; display: flex; flex-direction: column; gap: 16px; min-height: 0; }
+.sheet-foot { padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line-2); display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-size: 12px; font-weight: 600; color: var(--fg-2); }
+.field .inp { width: 100%; }
+.group-title { font-size: 12px; font-weight: 650; color: var(--fg-3); letter-spacing: 0.04em; text-transform: uppercase; }
+.inset { background: var(--surface-2); border: 1px solid var(--line-2); border-radius: var(--r-md); padding: 4px 14px; }
+.inset .row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line-2); }
+.inset .row:last-child { border-bottom: 0; }
+.inset .row .l { flex: 1; min-width: 0; }
+.inset .row .l b { display: block; font-weight: 550; }
+.inset .row .l span { display: block; font-size: 12.5px; color: var(--fg-3); }
+.inset .row .v { font-variant-numeric: tabular-nums; font-weight: 550; text-align: right; }
+.toasts { position: fixed; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); z-index: 90; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
+.toast { background: var(--fg); color: var(--bg); padding: 9px 16px; border-radius: 980px; font-weight: 550; font-size: 13.5px; box-shadow: var(--shadow-lg); animation: pop 0.3s cubic-bezier(0.32, 0.72, 0, 1); max-width: 90vw; }
+@keyframes pop { from { transform: translateY(16px) scale(0.96); opacity: 0; } }
+@keyframes rise { from { transform: translateY(6px); opacity: 0; } }
+@keyframes fade { from { opacity: 0; } }
+.content.enter > * { animation: rise 0.28s var(--ease-out) both; }
+.content.enter > :nth-child(2) { animation-delay: 30ms; } .content.enter > :nth-child(3) { animation-delay: 70ms; } .content.enter > :nth-child(n+4) { animation-delay: 100ms; }
+/* Reduced motion: no movement, but state changes still read as short cross-fades. */
+@media (prefers-reduced-motion: reduce) {
+  .main { scroll-behavior: auto; }
+  .content.enter > *, .toast { animation: fade 0.18s ease-out both; animation-delay: 0s !important; }
+  .btn:active { transform: none; }
+  .sheet { transform: none; opacity: 0; visibility: hidden; transition: opacity 0.2s ease-out, visibility 0s linear 0.2s; }
+  .sheet.on { opacity: 1; visibility: visible; transition: opacity 0.2s ease-out; }
+  .switch i::after { transition: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .sidebar, .topbar, .topbar:not(.scrolled) { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .login-grad.grad-on + .login-card, .lg-host .login-card { background: var(--surface) !important; }
+}
+@media (prefers-contrast: more) {
+  :root { --line: rgba(0, 0, 0, 0.3); --fg-3: var(--fg-2); }
+  .card, .tile, .inset { box-shadow: none; border: 1px solid var(--line); }
+}
+
+/* ---------- payslip / letter ---------- */
+.paper { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: 20px; font-size: 13px; }
+.paper h3 { font-size: 16px; }
+.paper .kv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 18px; margin: 12px 0; }
+.paper .kv div { display: flex; justify-content: space-between; gap: 8px; }
+.paper .kv span { color: var(--fg-3); }
+.paper table { width: 100%; border-collapse: collapse; }
+.paper td, .paper th { padding: 5px 0; border-bottom: 1px solid var(--line-2); text-align: left; }
+.paper .r { text-align: right; font-variant-numeric: tabular-nums; }
+.paper .net { display: flex; justify-content: space-between; align-items: baseline; background: var(--green-soft); color: var(--green); border-radius: 10px; padding: 10px 14px; margin-top: 12px; font-weight: 650; }
+.paper .net b { font-size: 20px; }
+.letter { white-space: pre-wrap; line-height: 1.6; max-width: 72ch; }
+.card .paper.letter { background: none; border: 0; border-radius: 0; padding: 4px 0 0; font-size: 14px; }
+
+/* ---------- phone preview ---------- */
+.phone-stage { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; justify-content: center; }
+.phone { width: min(340px, 100%); border-radius: 44px; background: #111113; padding: 10px; box-shadow: var(--shadow-lg); flex: none; }
+.phone-screen { background: var(--bg); border-radius: 35px; height: 640px; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+.phone-notch { height: 30px; display: flex; justify-content: center; align-items: center; flex: none; }
+.phone-notch i { width: 96px; height: 22px; border-radius: 20px; background: #111113; display: block; }
+.phone-body { flex: 1; overflow-y: auto; padding: 6px 14px 14px; display: flex; flex-direction: column; gap: 12px; }
+.phone-body h2 { font-size: 24px; font-weight: 700; }
+.phone-tabs { display: flex; border-top: 1px solid var(--line); background: var(--bar); flex: none; padding-bottom: 8px; }
+.phone-tabs button { flex: 1; border: 0; background: none; padding: 8px 0 2px; font-size: 11px; font-weight: 600; color: var(--fg-3); display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.phone-tabs button.on { color: var(--accent); }
+.punch { width: 150px; height: 150px; border-radius: 50%; border: 0; color: #fff; font-weight: 700; font-size: 17px; margin: 6px auto; display: grid; place-items: center; box-shadow: 0 10px 30px rgba(31, 107, 58, 0.35); background: linear-gradient(160deg, #3f9a5f, #1a5c33); }
+.punch.out { background: linear-gradient(160deg, #ff7a70, #d70015); box-shadow: 0 10px 30px rgba(215, 0, 21, 0.3); }
+.punch small { display: block; font-size: 11.5px; font-weight: 500; opacity: 0.9; }
+.mini { background: var(--surface); border-radius: 16px; padding: 12px 14px; box-shadow: var(--shadow); }
+
+/* ---------- charts ---------- */
+.chart text { fill: var(--fg-3); font-size: 11px; font-family: var(--font); }
+.chart .val { fill: var(--fg); font-weight: 600; }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+
+/* ---------- responsive ---------- */
+@media (min-width: 1081px) { .letters-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); } }
+@media (max-width: 1080px) { .cols-2 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 820px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { position: fixed; inset: 0 auto 0 0; width: 272px; z-index: 70; transform: translateX(-102%); transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1); padding-top: calc(14px + env(safe-area-inset-top, 0px)); background: var(--surface); }
+  .app.nav-open .sidebar { transform: none; box-shadow: var(--shadow-lg); }
+  .btn.menu-btn { display: inline-flex; }
+  .page-head h1 { font-size: 25px; }
+  .sheet { top: auto; left: 0; right: 0; bottom: 0; width: 100%; max-height: 92%; border-radius: 22px 22px 0 0; transform: translateY(105%); }
+  .sheet.wide { width: 100%; }
+  .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .hide-sm { display: none !important; }
+  .search { width: 150px; }
+}
+
+/* ---------- sign-in ---------- */
+.login { position: relative; overflow: hidden; min-height: 100%; display: grid; place-items: center; padding-block: 24px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); background: radial-gradient(1200px 600px at 50% -10%, var(--accent-soft), transparent 70%), var(--bg); }
+.login-card { position: relative; z-index: 1; width: min(380px, 100%); background: var(--surface); border-radius: 26px; box-shadow: var(--shadow-lg); padding: 34px 28px 28px; display: flex; flex-direction: column; gap: 12px; align-items: stretch; text-align: center; }
+.login-card .brand-mark { margin: 0 auto 6px; }
+.login-card .brand-mark svg { width: 30px; height: 30px; }
+.login-card h1 { font-size: 24px; font-weight: 700; }
+.login-card p { margin-bottom: 8px; }
+.login-card .inp { height: 44px; font-size: 15px; border-radius: 12px; }
+.login-card .btn { height: 44px; font-size: 15px; margin-top: 4px; }
+.login-logo { display: block; width: 72px; height: 72px; margin: -6px auto 2px; }
+.login-logo .brand-mark { margin: 8px auto 0; }
+.login-logo.liquid .brand-mark { display: none; }
+.login-logo.liquid canvas { filter: drop-shadow(0 6px 14px rgba(20, 40, 90, .25)); }
+/* liquid-glass-react panel (sign-in card). It ships Tailwind class names, defined here for its host only. */
+.lg-host { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.lg-host .glass { pointer-events: auto; }
+.lg-host .relative { position: relative; }
+.lg-host .bg-black { background: #000; }
+.lg-host .opacity-0 { opacity: 0; } .lg-host .opacity-20 { opacity: .2; } .lg-host .opacity-100 { opacity: 1; }
+.lg-host .mix-blend-overlay { mix-blend-mode: overlay; }
+.lg-host .pointer-events-none { pointer-events: none; }
+.lg-host .cursor-pointer { cursor: pointer; }
+.lg-host .transition-all { transition-property: all; } .lg-host .duration-150 { transition-duration: .15s; } .lg-host .ease-in-out { transition-timing-function: cubic-bezier(.4, 0, .2, 1); }
+.lg-host .glass > div { font: inherit !important; color: var(--fg) !important; text-shadow: none !important; }
+.lg-host .lg-slot { display: block; }
+.lg-host .login-card { width: min(380px, calc(100vw - 32px)); box-shadow: none; background: color-mix(in srgb, var(--surface) 62%, transparent) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.ai-box { display: flex; align-items: center; gap: 8px; padding: 10px; border-radius: 14px; background: var(--purple-soft); margin-bottom: 14px; flex-wrap: wrap; }
+.ai-box .inp { flex: 1 1 200px; min-width: 0; background: var(--surface); }
+.ai-box .badge { flex: none; }
+.card-body .ai-box { margin-bottom: 0; }
+.letter[contenteditable="true"] { outline: 2px solid var(--accent-soft); outline-offset: 4px; }
+.field .hint { display: block; min-height: 16px; margin-top: 4px; font-size: 12px; color: var(--fg-2); }
+.field .hint.bad { color: var(--red); }
+.login-err { color: var(--red); font-size: 13px; margin: 0 !important; }
+code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; background: var(--fill); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+
+/* ---------- animated gradient (ShaderGradient) ---------- */
+.grad-host { position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s ease; }
+.grad-host.grad-on { opacity: 1; }
+.grad-host canvas { display: block; }
+.login-grad.grad-on + .login-card { background: color-mix(in srgb, var(--surface) 82%, transparent); backdrop-filter: saturate(180%) blur(30px); -webkit-backdrop-filter: saturate(180%) blur(30px); }
+.hero { position: relative; overflow: hidden; border-radius: 24px; color: #fff; min-height: 168px; display: flex; align-items: flex-end;
+  background: radial-gradient(120% 140% at 0% 100%, #0f4a26 0%, transparent 55%), radial-gradient(70% 120% at 55% 0%, rgba(140, 210, 160, 0.5) 0%, transparent 60%), linear-gradient(110deg, #17572f, #2a8048 55%, #1f6b3a); }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 18, 56, 0.56), rgba(0, 18, 56, 0.2) 62%, rgba(0, 18, 56, 0.1)); pointer-events: none; }
+.hero-in { position: relative; z-index: 1; display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; width: 100%; padding: 26px 26px 22px; }
+.hero-in > div:first-child { min-width: 0; flex: 1 1 260px; }
+.hero h1 { font-size: 32px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+.hero p { color: rgba(255, 255, 255, 0.94); margin-top: 4px; font-size: 14px; font-weight: 500; }
+.hero .hero-line { font-weight: 600; color: #fff; margin-top: 10px; }
+.hero .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.hero .btn { background: rgba(0, 24, 72, 0.34); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.hero .btn.primary { background: #fff; color: #1a5c33; }
+@media (max-width: 820px) { .hero h1 { font-size: 26px; } .hero-in { padding: 20px 18px 18px; } }
+
+/* Hover only where a real pointer hovers, so taps on phones don't leave rows highlighted. */
+@media (hover: hover) and (pointer: fine) {
+  .nav a:hover { background: var(--fill); }
+  .search-pop button:hover { background: var(--fill); }
+  .btn:hover { background: var(--fill-2); }
+  .btn.primary:hover { filter: brightness(1.08); background: var(--accent); }
+  button.tile:hover { filter: brightness(0.985); }
+  table.t tbody tr.click:hover td { background: var(--surface-2); }
+  table.t tbody tr.click:hover .stick { background: var(--surface-2); }
+  .hero .btn:hover { background: rgba(0, 24, 72, 0.46); }
+}
+.campus-row { flex-wrap: wrap; row-gap: 8px; }
+.inset .campus-row .l { flex: 1 0 150px; }
+.campus-row .ctl { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+@media (max-width: 600px) {
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .tile { padding: 10px 11px; gap: 3px; border-radius: 14px; }
+  .tile .k { font-size: 11.5px; } .tile .k .badge { display: none; }
+  .tile .v { font-size: 22px; } .tile .s { display: none; }
+}
+@media (max-width: 600px) { .tiles:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* The gradient renders at a normal aspect ratio and the band crops it, so the 3D plane always fills the frame. */
+.hero > .grad-host { inset: auto 0; top: 50%; translate: 0 -50%; aspect-ratio: 2.2 / 1; min-height: 100%; }
+</style>
+<div class="app" id="app"></div>
+<script>
+/* Sample data. Everything here is example content so the product opens in a working state. */
+const STORE_KEY = 'rollcall-v1';
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parseYmd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+let TODAY = new Date(); TODAY.setHours(0, 0, 0, 0);
+let TODAY_S = ymd(TODAY);
+const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+const fromMin = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return `${pad(Math.floor(m / 60))}:${pad(m % 60)}`; };
+/* "As of" time for today's live figures: the real clock during the working day, otherwise mid-afternoon. */
+let NOW_MIN = (() => { const n = new Date(); const m = n.getHours() * 60 + n.getMinutes(); return m >= 600 && m <= 1140 ? m : 15 * 60 + 10; })();
+
+function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
+const SEED_PEOPLE = [
+  // name, department, designation, category, monthly salary (or hourly rate), shift, campus
+  ['Dr. Meenakshi Iyer', 'Administration', 'Principal', 'Teaching', 185000, 'gen', 'main'],
+  ['Dr. Rajan Kulkarni', 'Computer Science', 'Professor & HOD', 'Teaching', 148000, 'gen', 'main'],
+  ['Anita Deshmukh', 'Computer Science', 'Associate Professor', 'Teaching', 112000, 'gen', 'main'],
+  ['Farhan Shaikh', 'Computer Science', 'Assistant Professor', 'Teaching', 78000, 'gen', 'main'],
+  ['Sneha Patil', 'Computer Science', 'Assistant Professor', 'Teaching', 74000, 'gen', 'main'],
+  ['Vikram Joshi', 'Computer Science', 'Lab Assistant', 'Non-teaching', 32000, 'gen', 'main'],
+  ['Dr. Sunita Rao', 'Mathematics', 'Professor & HOD', 'Teaching', 142000, 'gen', 'main'],
+  ['Imran Qureshi', 'Mathematics', 'Assistant Professor', 'Teaching', 76000, 'gen', 'main'],
+  ['Pooja Nair', 'Mathematics', 'Assistant Professor', 'Teaching', 72000, 'gen', 'main'],
+  ['Dr. Arvind Menon', 'Physics', 'Professor & HOD', 'Teaching', 145000, 'gen', 'sci'],
+  ['Kavita Bhosale', 'Physics', 'Associate Professor', 'Teaching', 108000, 'gen', 'sci'],
+  ['Rohit Sawant', 'Physics', 'Lab Assistant', 'Non-teaching', 30000, 'gen', 'sci'],
+  ['Dr. Lata Pawar', 'Chemistry', 'Professor & HOD', 'Teaching', 141000, 'gen', 'sci'],
+  ['Nikhil Gokhale', 'Chemistry', 'Assistant Professor', 'Teaching', 75000, 'gen', 'sci'],
+  ['Shabana Ansari', 'Chemistry', 'Lab Assistant', 'Non-teaching', 31000, 'gen', 'sci'],
+  ['Dr. Prakash Shetty', 'Commerce', 'Professor & HOD', 'Teaching', 139000, 'morn', 'main'],
+  ['Neha Agarwal', 'Commerce', 'Assistant Professor', 'Teaching', 73000, 'morn', 'main'],
+  ['Amit Tiwari', 'Commerce', 'Assistant Professor', 'Teaching', 71000, 'morn', 'main'],
+  ['Deepa Fernandes', 'English', 'Associate Professor', 'Teaching', 104000, 'morn', 'main'],
+  ['Yusuf Khan', 'English', 'Assistant Professor', 'Teaching', 70000, 'morn', 'main'],
+  ['Gauri Kale', 'Computer Science', 'Visiting Faculty', 'Teaching', 900, 'open', 'main'],
+  ['Sameer Dixit', 'Commerce', 'Visiting Faculty', 'Teaching', 850, 'open', 'main'],
+  ['Madhuri Jadhav', 'Library', 'Librarian', 'Non-teaching', 58000, 'gen', 'main'],
+  ['Kiran More', 'Library', 'Library Assistant', 'Non-teaching', 27000, 'gen', 'main'],
+  ['Suresh Chavan', 'Administration', 'Registrar', 'Non-teaching', 96000, 'gen', 'main'],
+  ['Priya Kamble', 'Administration', 'HR Officer', 'Non-teaching', 54000, 'gen', 'main'],
+  ['Mahesh Gaikwad', 'Administration', 'Office Superintendent', 'Non-teaching', 46000, 'gen', 'main'],
+  ['Rekha Salunkhe', 'Administration', 'Front Desk Clerk', 'Non-teaching', 24000, 'gen', 'main'],
+  ['Ganesh Thorat', 'Accounts', 'Accounts Officer', 'Non-teaching', 62000, 'gen', 'main'],
+  ['Asha Bansode', 'Accounts', 'Junior Accountant', 'Non-teaching', 34000, 'gen', 'main'],
+  ['Milind Wagh', 'Examination Cell', 'Controller of Examinations', 'Non-teaching', 88000, 'gen', 'main'],
+  ['Tejas Shinde', 'Examination Cell', 'Exam Clerk', 'Non-teaching', 26000, 'gen', 'main'],
+  ['Harish Naik', 'IT Services', 'System Administrator', 'Non-teaching', 52000, 'gen', 'main'],
+  ['Zoya Mirza', 'Hostel', 'Hostel Warden', 'Support', 38000, 'night', 'hostel'],
+  ['Baban Lokhande', 'Security', 'Security Supervisor', 'Support', 26000, 'night', 'hostel'],
+  ['Ramesh Yadav', 'Security', 'Security Guard', 'Support', 19000, 'night', 'main'],
+  ['Santosh Mane', 'Security', 'Security Guard', 'Support', 19000, 'gen', 'main'],
+  ['Lakshmi Pillai', 'Housekeeping', 'Housekeeping Supervisor', 'Support', 22000, 'morn', 'main'],
+  ['Sunil Kadam', 'Housekeeping', 'Attendant', 'Support', 17000, 'morn', 'sci'],
+  ['Mangal Gawade', 'Housekeeping', 'Attendant', 'Support', 17000, 'morn', 'main'],
+  ['Dinesh Bhagat', 'Transport', 'Bus Driver', 'Support', 23000, 'morn', 'main'],
+  ['Joseph D’Souza', 'Sports', 'Physical Director', 'Teaching', 68000, 'morn', 'hostel'],
+];
+
+function seedState() {
+  const r = rng(20261207);
+  const pick = a => a[Math.floor(r() * a.length)];
+  const s = {
+    v: 1,
+    college: { name: 'Your College', short: 'YC', address: 'Campus address, City, State – PIN', phone: '', email: '', year: '2026–27' },
+    campuses: [
+      { id: 'main', name: 'Main Campus', geo: true, radius: 150, lat: null, lng: null },
+      { id: 'sci', name: 'Science Block', geo: true, radius: 100, lat: null, lng: null },
+      { id: 'hostel', name: 'Hostel & Sports Complex', geo: false, radius: 200, lat: null, lng: null },
+    ],
+    shifts: [
+      { id: 'gen', name: 'General', start: '09:30', end: '17:30', color: 'b', note: 'Default for teaching and office staff' },
+      { id: 'morn', name: 'Morning', start: '07:30', end: '14:30', color: 'o', note: 'Morning college and housekeeping' },
+      { id: 'night', name: 'Night', start: '20:00', end: '06:00', color: 'p', note: 'Hostel and security' },
+      { id: 'open', name: 'Open', start: '', end: '', color: 't', note: 'Flexible hours, paid per lecture hour' },
+    ],
+    leaveTypes: [
+      { id: 'CL', name: 'Casual Leave', quota: 12, alloc: 'Every month 1', carry: 'Lapses at year end', paid: true, who: 'All staff' },
+      { id: 'ML', name: 'Medical Leave', quota: 10, alloc: 'Every academic year 10', carry: 'Carry forward up to 20', paid: true, who: 'All staff' },
+      { id: 'EL', name: 'Earned Leave', quota: 15, alloc: 'Every month 1.25', carry: 'Carry forward up to 40', paid: true, who: 'Non-teaching, Support' },
+      { id: 'DL', name: 'Duty Leave', quota: 8, alloc: 'Every academic year 8', carry: 'Lapses at year end', paid: true, who: 'Teaching (exam duty, conferences)' },
+      { id: 'VL', name: 'Vacation Leave', quota: 30, alloc: 'Summer and winter breaks', carry: 'Lapses at year end', paid: true, who: 'Teaching' },
+      { id: 'CO', name: 'Comp Off', quota: 0, alloc: 'Earned on holiday duty', carry: 'Use within 60 days', paid: true, who: 'All staff' },
+      { id: 'LWP', name: 'Leave Without Pay', quota: 0, alloc: 'On request', carry: 'Not applicable', paid: false, who: 'All staff' },
+    ],
+    holidays: [], employees: [], att: {}, requests: [], loans: [], runs: [], announcements: [], log: [], devices: [],
+    rules: { fullHours: 7, halfHours: 4, grace: 10, lateAllowed: 3, latePenalty: 100, autoPunchOut: true, otForSupport: true },
+    statutory: { pf: true, esi: true, pt: true, lwf: false, gratuity: true, tds: true },
+    payslip: { autoRelease: false, showLoan: true, showLeave: true },
+    roles: [],
+    nextCode: 1001,
+  };
+
+  const y = TODAY.getFullYear();
+  const H = (m, d, name, yy = y) => ({ date: `${yy}-${pad(m)}-${pad(d)}`, name, on: true });
+  s.holidays = [H(1, 26, 'Republic Day'), H(3, 4, 'Holi'), H(3, 19, 'Gudi Padwa'), H(4, 14, 'Dr. Ambedkar Jayanti'), H(5, 1, 'Maharashtra Day'),
+    H(8, 15, 'Independence Day'), H(9, 14, 'Ganesh Chaturthi'), H(10, 2, 'Gandhi Jayanti'), H(10, 20, 'Dussehra'), H(11, 8, 'Diwali – Laxmi Pujan'),
+    H(11, 9, 'Diwali – Padwa'), H(11, 24, 'Guru Nanak Jayanti'), H(12, 25, 'Christmas'), H(1, 26, 'Republic Day', y + 1)];
+
+  SEED_PEOPLE.forEach((p, i) => {
+    const [name, dept, desig, cat, pay, shift, campus] = p;
+    const code = s.nextCode++;
+    const hourly = desig === 'Visiting Faculty';
+    const first = name.replace(/^Dr\. /, '').split(' ')[0].toLowerCase().replace(/[^a-z]/g, '');
+    s.employees.push({
+      id: 'e' + code, code, name, dept, desig, cat, campus, shift,
+      salaryType: hourly ? 'hourly' : 'monthly', salary: pay, payGroup: hourly ? 'Visiting' : cat === 'Support' ? 'Support Staff' : cat === 'Teaching' ? 'Teaching' : 'Non-teaching',
+      doj: `${2009 + Math.floor(r() * 16)}-${pad(1 + Math.floor(r() * 12))}-${pad(1 + Math.floor(r() * 27))}`,
+      phone: '98' + String(Math.floor(r() * 1e8)).padStart(8, '0'), email: `${first}@college.example`, gender: '',
+      weekOff: shift === 'night' ? [3] : cat === 'Support' ? [0] : [0],
+      face: r() > 0.14, card: r() > 0.1 ? ('04:' + [0, 0, 0].map(() => pad(Math.floor(r() * 99))).join(':')).toUpperCase() : '',
+      method: 'device', perms: { mobile: cat !== 'Support' && r() > 0.4, geo: r() > 0.6, autoOut: r() > 0.5 },
+      pf: !hourly, esi: !hourly && pay <= 21000, status: 'active',
+    });
+    // Example salary accounts (made-up numbers) for most staff, so the bank transfer list has something to show.
+    if (i % 7 !== 3) { const B = [['State Bank of India', 'SBIN'], ['Bank of Maharashtra', 'MAHB'], ['HDFC Bank', 'HDFC']][i % 3]; s.employees[s.employees.length - 1].bank = { acct: String(30000000000 + code * 7919), ifsc: `${B[1]}0${String(1000 + i * 37).padStart(6, '0')}`, bank: B[0], branch: 'Example branch' }; }
+  });
+
+  // Attendance from the 1st of two months ago up to today.
+  const start = new Date(TODAY.getFullYear(), TODAY.getMonth() - 2, 1);
+  const hol = new Set(s.holidays.map(h => h.date));
+  for (let d = new Date(start); d <= TODAY; d = addDays(d, 1)) {
+    const ds = ymd(d), isToday = ds === TODAY_S, day = {};
+    s.employees.forEach(e => {
+      if (e.weekOff.includes(d.getDay()) || hol.has(ds)) return;
+      const sh = s.shifts.find(x => x.id === e.shift);
+      const x = r();
+      if (e.salaryType === 'hourly') { if (r() < 0.55) { const st = 600 + Math.floor(r() * 4) * 60; day[e.id] = { in: fromMin(st), out: isToday && st + 120 > NOW_MIN ? '' : fromMin(st + 120 + Math.floor(r() * 2) * 60), brk: 0, src: 'card' }; } return; }
+      if (x < 0.045) return; // absent
+      if (x < 0.085) { day[e.id] = { leave: pick(e.cat === 'Teaching' ? ['CL', 'CL', 'ML', 'DL'] : ['CL', 'CL', 'ML', 'EL']) }; return; }
+      const st = toMin(sh.start), en = toMin(sh.end) + (sh.id === 'night' ? 1440 : 0);
+      const late = r() < 0.13;
+      const tin = st + (late ? 12 + Math.floor(r() * 35) : -14 + Math.floor(r() * 22));
+      let tout = en + Math.floor(r() * 35) - 6; const half = r() < 0.04; if (half) tout = tin + 250 + Math.floor(r() * 40);
+      const rec = { in: fromMin(tin), out: fromMin(tout), brk: 25 + Math.floor(r() * 30), src: r() < 0.62 ? 'face' : r() < 0.85 ? 'card' : 'mobile' };
+      if (isToday) {
+        if (sh.id === 'night') { rec.out = ''; rec.in = fromMin(tin); rec.prevNight = true; }
+        else if (tin > NOW_MIN || r() < 0.08) return;
+        else if (tout > NOW_MIN) { rec.out = ''; rec.brk = Math.min(rec.brk, Math.max(0, NOW_MIN - tin - 120)); if (r() < 0.08) rec.onBreak = true; }
+      }
+      day[e.id] = rec;
+    });
+    s.att[ds] = day;
+  }
+
+  const E = i => s.employees[i];
+  const D = n => ymd(addDays(TODAY, n));
+  s.requests = [
+    { id: 'r1', kind: 'leave', emp: E(4).id, type: 'CL', from: D(2), to: D(3), reason: 'Family function in Nashik', status: 'pending', on: D(-1) },
+    { id: 'r2', kind: 'leave', emp: E(10).id, type: 'DL', from: D(5), to: D(7), reason: 'Paper presentation at national physics conference', status: 'pending', on: D(-1) },
+    { id: 'r3', kind: 'regularise', emp: E(29).id, date: D(-2), in: '09:35', out: '17:40', reason: 'Card not read at the gate reader', status: 'pending', on: D(-1) },
+    { id: 'r4', kind: 'leave', emp: E(23).id, type: 'ML', from: D(1), to: D(1), reason: 'Dental appointment', status: 'pending', on: D(0) },
+    { id: 'r5', kind: 'advance', emp: E(38).id, amount: 8000, reason: 'School fees', status: 'pending', on: D(0) },
+    { id: 'r6', kind: 'leave', emp: E(7).id, type: 'CL', from: D(-6), to: D(-6), reason: 'Personal work', status: 'approved', on: D(-9) },
+    { id: 'r7', kind: 'leave', emp: E(31).id, type: 'EL', from: D(-12), to: D(-10), reason: 'Travel to hometown', status: 'approved', on: D(-16) },
+    { id: 'r8', kind: 'leave', emp: E(17).id, type: 'CL', from: D(-4), to: D(-4), reason: 'Not specified', status: 'rejected', on: D(-6) },
+  ];
+  s.loans = [
+    { id: 'l1', emp: E(26).id, name: 'Personal loan', type: 'Loan', amount: 120000, emi: 10000, paid: 40000, date: D(-130) },
+    { id: 'l2', emp: E(35).id, name: 'Festival advance', type: 'Advance', amount: 15000, emi: 5000, paid: 5000, date: D(-35) },
+    { id: 'l3', emp: E(14).id, name: 'Medical loan', type: 'Loan', amount: 60000, emi: 6000, paid: 18000, date: D(-95) },
+    { id: 'l4', emp: E(39).id, name: 'Salary advance', type: 'Advance', amount: 6000, emi: 3000, paid: 0, date: D(-8) },
+  ];
+  s.announcements = [
+    { id: 'a1', title: 'Semester-end examination duty chart published', body: 'Invigilation duties for the semester-end theory examinations are now available with the Examination Cell. Please collect your duty slip by Friday.', cat: 'Exam', audience: 'Teaching', status: 'Published', on: D(-1) },
+    { id: 'a2', title: 'Staff ID cards: collect new RFID cards', body: 'New RFID-enabled ID cards are ready at the administrative office. Old cards stop working at the gate readers from the 1st of next month.', cat: 'General', audience: 'All staff', status: 'Published', on: D(-3) },
+    { id: 'a3', title: 'Annual sports day volunteers', body: 'Faculty volunteers are needed for track events. Share your availability with the Physical Director.', cat: 'Event', audience: 'All staff', status: 'Draft', on: D(-5) },
+    { id: 'a4', title: 'Water supply shutdown on Sunday', body: 'Maintenance work on the main line. Hostel wardens please inform residents.', cat: 'Emergency', audience: 'Hostel', status: 'Published', on: D(-8) },
+  ];
+  s.devices = [
+    { id: 'd1', name: 'Main Gate', kind: 'Face + RFID terminal', campus: 'main', online: true, sync: 2, pending: 0 },
+    { id: 'd2', name: 'Staff Room, Block A', kind: 'Face + RFID terminal', campus: 'main', online: true, sync: 1, pending: 0 },
+    { id: 'd3', name: 'Science Block Lobby', kind: 'Face + RFID terminal', campus: 'sci', online: true, sync: 4, pending: 0 },
+    { id: 'd4', name: 'Hostel Office', kind: 'RFID card reader', campus: 'hostel', online: false, sync: 96, pending: 14 },
+  ];
+  const mods = ['Employees', 'Attendance', 'Shifts & roster', 'Leave & holidays', 'Approvals', 'Payroll', 'Loans & advances', 'Reports', 'ID cards & devices', 'Announcements', 'Settings'];
+  const mk = fn => Object.fromEntries(mods.map(m => [m, fn(m)]));
+  s.modules = mods;
+  s.roles = [
+    { id: 'principal', name: 'Principal', users: 1, p: mk(() => 'vcea') },
+    { id: 'hr', name: 'HR Administrator', users: 2, p: mk(m => m === 'Settings' ? 've' : 'vcea') },
+    { id: 'accounts', name: 'Accounts Officer', users: 2, p: mk(m => ['Payroll', 'Loans & advances', 'Reports'].includes(m) ? 'vcea' : ['Employees', 'Attendance'].includes(m) ? 'v' : '') },
+    { id: 'hod', name: 'Head of Department', users: 6, p: mk(m => m === 'Approvals' ? 'va' : ['Employees', 'Attendance', 'Leave & holidays', 'Reports', 'Shifts & roster', 'Announcements'].includes(m) ? 'v' : '') },
+    { id: 'staff', name: 'Staff (self-service)', users: 31, p: mk(m => ['Attendance', 'Leave & holidays', 'Announcements'].includes(m) ? 'v' : '') },
+  ];
+  s.log = [
+    { t: Date.now() - 3600e3 * 2, who: 'Priya Kamble', what: 'Approved casual leave for Imran Qureshi' },
+    { t: Date.now() - 3600e3 * 5, who: 'Ganesh Thorat', what: 'Finalized payroll for the previous month' },
+    { t: Date.now() - 3600e3 * 26, who: 'Priya Kamble', what: 'Published announcement “Staff ID cards: collect new RFID cards”' },
+    { t: Date.now() - 3600e3 * 30, who: 'Harish Naik', what: 'Registered RFID card for Tejas Shinde' },
+    { t: Date.now() - 3600e3 * 50, who: 'System', what: 'Hostel Office reader went offline; 14 punches held on the device' },
+  ];
+  return s;
+}
+
+/* Core: state, helpers, domain logic (attendance status, payroll maths), shell, sheets, router. */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const inr = n => (n < 0 ? '−' : '') + '₹' + Math.abs(Math.round(n)).toLocaleString('en-IN');
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const nice = s => { if (!s) return '–'; const d = parseYmd(s); return `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`; };
+const niceShort = s => { const d = parseYmd(s); return `${d.getDate()} ${MON[d.getMonth()]}`; };
+const t12 = t => { if (!t) return '–'; const m = toMin(t); const h = Math.floor(m / 60); return `${((h + 11) % 12) + 1}:${pad(m % 60)} ${h < 12 ? 'AM' : 'PM'}`; };
+const dur = m => (m <= 0 ? '–' : `${Math.floor(m / 60)}h ${pad(Math.round(m) % 60)}m`);
+const uid = () => Math.random().toString(36).slice(2, 9);
+
+let S;
+function load() { try { const raw = localStorage.getItem(STORE_KEY); if (raw) { const p = JSON.parse(raw); if (p && p.v === 1 && p.seedDay === TODAY_S) return p; if (p && p.v === 1 && p.touched) { p.seedDay = TODAY_S; return topUp(p); } } } catch (e) {} const s = seedState(); s.seedDay = TODAY_S; return s; }
+/* Saved data from an earlier day: keep everything, just make sure today exists in the attendance book. */
+function topUp(p) { if (!p.att[TODAY_S]) p.att[TODAY_S] = {}; return p; }
+let SRV = null, AI_READY = false; // set when the page is served by the Rollcall server
+let navAllowed = () => true;
+function save() { if (SRV) { SRV.schedule(); return; } S.touched = true; try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) {} }
+function logIt(what) { S.log.unshift({ t: Date.now(), who: 'You', what }); S.log = S.log.slice(0, 200); }
+S = load();
+const ui = { view: 'dashboard', tab: {}, q: {}, sheet: null };
+
+const I = {
+  home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  people: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.9c1.7.8 2.7 2.4 3 5.1"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+  cal: '<rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  leaf: '<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15"/><path d="M5 19c2-5 5-8 9-10"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/>',
+  rupee: '<path d="M7 5h10M7 9h10M7 5c6 0 6 8 0 8l7 7"/>',
+  bank: '<path d="M3 9.5 12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
+  card: '<rect x="2.5" y="5" width="19" height="14" rx="3"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.5-1.5 1.6-2.2 3-2.2s2.5.7 3 2.2M14.5 10h4M14.5 13.5h3"/>',
+  mega: '<path d="M4 10v4a1 1 0 0 0 1 1h2l6 4V5L7 9H5a1 1 0 0 0-1 1zM17 9a4 4 0 0 1 0 6"/>',
+  doc: '<path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+  shield: '<path d="M12 3 4.5 6v6c0 4.5 3 7.5 7.5 9 4.5-1.5 7.5-4.5 7.5-9V6z"/><path d="m9 12 2 2 4-4.5"/>',
+  list: '<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.3l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2.3-1.3L14 3h-4l-.3 2.5a7 7 0 0 0-2.3 1.3l-2.3-1-2 3.4 2 1.5a7 7 0 0 0 0 2.6l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2.3 1.3L10 21h4l.3-2.5a7 7 0 0 0 2.3-1.3l2.3 1 2-3.4-2-1.5c.1-.4.1-.9.1-1.3z"/>',
+  phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>', x: '<path d="m6 6 12 12M18 6 6 18"/>', search: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', left: '<path d="m14.5 6-6 6 6 6"/>', right: '<path d="m9.5 6 6 6-6 6"/>', moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+  face: '<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 10v1M15 10v1M9.5 15c1.5 1.2 3.5 1.2 5 0M12 10v3h-1"/>',
+  wifi: '<path d="M3 9.5a13 13 0 0 1 18 0M6 13a9 9 0 0 1 12 0M9 16.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r=".8"/>',
+  pin: '<path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  copy: '<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+  cap: '<path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.5V16c1.5 1.5 3.5 2.2 6 2.2s4.5-.7 6-2.2v-4.5M22 9.5V15"/>',
+  swap: '<path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/>', spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/>', warn: '<path d="M12 4 2.5 20h19z"/><path d="M12 10v4.5M12 17.5h.01"/>',
+};
+const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n] || ''}</svg>`;
+
+/* ---------- lookups ---------- */
+const emp = id => S.employees.find(e => e.id === id);
+const shiftOf = e => S.shifts.find(s => s.id === e.shift) || S.shifts[0];
+const campusOf = e => S.campuses.find(c => c.id === e.campus) || S.campuses[0];
+const active = () => S.employees.filter(e => e.status === 'active');
+const depts = () => [...new Set(S.employees.map(e => e.dept))].sort();
+const isHoliday = ds => S.holidays.find(h => h.on && h.date === ds);
+const hue = name => { let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
+const initials = name => name.replace(/^Dr\. /, '').split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+const avatar = (e, cls = '') => `<span class="avatar ${cls}" style="background:hsl(${hue(e.name)} 45% 32%)">${esc(initials(e.name))}</span>`;
+const person = (e, sub) => `<span class="person">${avatar(e)}<span><b>${esc(e.name)}</b><small>${esc(sub ?? `${e.code} · ${e.desig}`)}</small></span></span>`;
+const pill = (txt, tone = 'n') => `<span class="pill bg-${tone}">${esc(txt)}</span>`;
+
+/* ---------- attendance ---------- */
+function worked(rec, ds) {
+  if (!rec || !rec.in) return 0;
+  let a = toMin(rec.in), b;
+  if (rec.out) { b = toMin(rec.out); if (b < a) b += 1440; }
+  else if (ds === TODAY_S) { b = rec.prevNight ? a : Math.max(a, NOW_MIN); }
+  else return 0;
+  return Math.max(0, b - a - (rec.brk || 0));
+}
+/* One letter code per person per day. P present, HD half day, A absent, L leave, WO week off, H holiday, NI not in yet, MP missing punch. */
+function dayStatus(e, ds) {
+  const rec = (S.att[ds] || {})[e.id];
+  const d = parseYmd(ds);
+  if (rec && rec.leave) return { code: 'L', label: rec.leave, tone: 'p' };
+  if (rec && rec.in) {
+    if (!rec.out) return ds === TODAY_S ? { code: 'P', label: rec.onBreak ? 'On break' : 'Working', tone: rec.onBreak ? 'o' : 'g', live: true } : { code: 'MP', label: 'Missing punch', tone: 'o' };
+    if (e.salaryType === 'hourly') return { code: 'P', label: 'Present', tone: 'g' };
+    const w = worked(rec, ds) / 60;
+    if (w >= S.rules.fullHours) return { code: 'P', label: 'Present', tone: 'g' };
+    if (w >= S.rules.halfHours) return { code: 'HD', label: 'Half day', tone: 'o' };
+    return { code: 'A', label: 'Short hours', tone: 'r' };
+  }
+  if (isHoliday(ds)) return { code: 'H', label: 'Holiday', tone: 't' };
+  if (e.weekOff.includes(d.getDay())) return { code: 'WO', label: 'Week off', tone: 'n' };
+  if (e.salaryType === 'hourly') return { code: '–', label: 'No lecture', tone: 'n' };
+  if (ds === TODAY_S) return { code: 'NI', label: 'Not in yet', tone: 'n' };
+  if (ds > TODAY_S) return { code: '', label: '', tone: 'n' };
+  return { code: 'A', label: 'Absent', tone: 'r' };
+}
+function isLate(e, rec) { const sh = shiftOf(e); return !!(rec && rec.in && sh.start && toMin(rec.in) > toMin(sh.start) + S.rules.grace); }
+function todayStats() {
+  const list = active(); const day = S.att[TODAY_S] || {};
+  let inNow = 0, brk = 0, leave = 0, notIn = 0, left = 0, late = 0;
+  list.forEach(e => { const r = day[e.id], st = dayStatus(e, TODAY_S); if (st.code === 'L') leave++; else if (r && r.in) { if (r.out) left++; else if (r.onBreak) brk++; else inNow++; if (isLate(e, r)) late++; } else if (st.code === 'NI') notIn++; });
+  return { total: list.length, inNow, brk, leave, notIn, left, late, pendingBio: list.filter(e => !e.face && !e.card).length, checkedIn: inNow + brk + left };
+}
+
+/* ---------- payroll ---------- */
+const monthKey = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
+const monthLabel = k => { const [y, m] = k.split('-').map(Number); return `${MON[m - 1]} ${y}`; };
+function monthDays(k) { const [y, m] = k.split('-').map(Number); const n = new Date(y, m, 0).getDate(); const out = []; for (let d = 1; d <= n; d++) { const ds = `${k}-${pad(d)}`; if (ds <= TODAY_S) out.push(ds); } return { all: n, days: out }; }
+function payMonths() { return [0, 1, 2].map(i => monthKey(new Date(TODAY.getFullYear(), TODAY.getMonth() - i, 1))).filter(k => Object.keys(S.att).some(d => d.startsWith(k))); }
+function payrollRow(e, k) {
+  const { all, days } = monthDays(k);
+  const c = { P: 0, HD: 0, A: 0, L: 0, LWP: 0, WO: 0, H: 0, late: 0, mins: 0, ot: 0 };
+  const sh = shiftOf(e);
+  days.forEach(ds => {
+    const rec = (S.att[ds] || {})[e.id], st = dayStatus(e, ds);
+    if (st.code === 'L') { const lt = S.leaveTypes.find(t => t.id === st.label); if (lt && !lt.paid) c.LWP++; else c.L++; }
+    else if (st.code === 'P' || st.code === 'MP') c.P++; else if (st.code === 'HD') c.HD++; else if (st.code === 'WO') c.WO++; else if (st.code === 'H') c.H++; else if (st.code === 'A' || st.code === 'NI') c.A++;
+    if (rec && rec.in) { const w = worked(rec, ds); c.mins += w; if (isLate(e, rec)) c.late++; if (sh.start && rec.out) { let len = toMin(sh.end) - toMin(sh.start); if (len < 0) len += 1440; const extra = w + (rec.brk || 0) - len; if (extra > 30) c.ot += extra; } }
+  });
+  const r = { e, c, days: days.length, all };
+  if (e.salaryType === 'hourly') {
+    r.hours = Math.round(c.mins / 6) / 10; r.paidDays = c.P; r.perDay = 0; r.basic = 0; r.hra = 0; r.da = 0; r.special = 0;
+    r.earned = Math.round(r.hours * e.salary); r.ot = 0; r.pf = 0; r.esi = 0; r.pt = 0; r.penalty = 0;
+    r.tds = S.statutory.tds ? Math.round(r.earned * 0.1) : 0;
+  } else {
+    r.paidDays = c.P + c.HD * 0.5 + c.L + c.WO + c.H; r.unpaid = c.A + c.LWP + c.HD * 0.5;
+    r.perDay = e.salary / all; const f = r.paidDays / all;
+    r.basic = Math.round(e.salary * 0.5 * f); r.hra = Math.round(e.salary * 0.2 * f); r.da = Math.round(e.salary * 0.12 * f); r.special = Math.round(e.salary * f) - r.basic - r.hra - r.da;
+    r.earned = r.basic + r.hra + r.da + r.special;
+    r.ot = S.rules.otForSupport && e.cat === 'Support' ? Math.round((c.ot / 60) * (e.salary / all / 8)) : 0;
+    r.pf = S.statutory.pf && e.pf ? Math.round(Math.min(r.basic, 15000) * 0.12) : 0;
+    r.esi = S.statutory.esi && e.esi ? Math.ceil((r.earned + r.ot) * 0.0075) : 0;
+    r.pt = S.statutory.pt && r.earned > 10000 ? 200 : 0;
+    const annual = e.salary * 12 - 75000; let tax = 0;
+    [[400000, 0], [800000, 0.05], [1200000, 0.1], [1600000, 0.15], [2000000, 0.2], [2400000, 0.25], [Infinity, 0.3]].reduce((lo, [hi, rate]) => { if (annual > lo) tax += (Math.min(annual, hi) - lo) * rate; return hi; }, 0);
+    r.tds = S.statutory.tds && annual > 1200000 ? Math.round((tax * 1.04) / 12 * f) : 0;
+    r.penalty = Math.max(0, c.late - S.rules.lateAllowed) * S.rules.latePenalty;
+  }
+  r.grossEarn = r.earned + r.ot;
+  const loans = S.loans.filter(l => l.emp === e.id && l.amount - l.paid > 0);
+  r.loan = loans.reduce((a, l) => a + Math.min(l.emi, l.amount - l.paid), 0);
+  r.deduct = r.pf + r.esi + r.pt + r.tds + r.penalty + r.loan;
+  r.net = Math.max(0, r.grossEarn - r.deduct);
+  return r;
+}
+const runFor = k => S.runs.find(r => r.month === k);
+
+/* ---------- leave ---------- */
+function leaveUsed(e, typeId) { const yr = String(TODAY.getFullYear()); let n = 0; for (const ds in S.att) { if (ds.startsWith(yr) && (S.att[ds][e.id] || {}).leave === typeId) n++; } return n; }
+function eligible(e, lt) { return /All/.test(lt.who) || lt.who.includes(e.cat); }
+function applyLeave(req) { for (let d = parseYmd(req.from); d <= parseYmd(req.to); d = addDays(d, 1)) { const ds = ymd(d); const e = emp(req.emp); if (!e || e.weekOff.includes(d.getDay()) || isHoliday(ds)) continue; (S.att[ds] = S.att[ds] || {})[req.emp] = { leave: req.type }; } }
+const reqDays = r => Math.round((parseYmd(r.to) - parseYmd(r.from)) / 864e5) + 1;
+const pending = () => S.requests.filter(r => r.status === 'pending');
+
+/* ---------- shell ---------- */
+const NAV = [
+  ['', [['dashboard', 'Dashboard', 'home']]],
+  ['People', [['employees', 'Employees', 'people'], ['attendance', 'Attendance', 'clock'], ['shifts', 'Shifts & Roster', 'swap'], ['leave', 'Leave & Holidays', 'leaf'], ['approvals', 'Approvals', 'check']]],
+  ['Pay', [['payroll', 'Payroll', 'rupee'], ['loans', 'Loans & Advances', 'bank']]],
+  ['Campus', [['idcards', 'ID Cards & Devices', 'card'], ['notices', 'Announcements', 'mega'], ['letters', 'Letters', 'doc'], ['reports', 'Reports', 'chart'], ['staffapp', 'Staff App', 'phone']]],
+  ['Admin', [['roles', 'Roles & Access', 'shield'], ['activity', 'Activity Log', 'list'], ['setup', 'Settings', 'gear']]],
+];
+const TITLES = Object.fromEntries(NAV.flatMap(g => g[1]).map(n => [n[0], n[1]]));
+function shell() {
+  document.getElementById('app').innerHTML = `
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-mark">${ic('cap')}</span><span><b>Rollcall</b><span id="brand-sub"></span></span></div>
+    <nav class="nav" id="nav" aria-label="Sections"></nav>
+    <div class="side-foot"><span class="avatar" id="who-av" style="background:hsl(212 60% 36%)">PK</span><span class="who"><b id="who-name">Priya Kamble</b><span id="who-role">HR Administrator</span></span><button class="btn icon sm" data-act="logout" id="logout-btn" title="Sign out" aria-label="Sign out" hidden>${ic('x')}</button>
+      <button class="btn icon sm" data-act="theme" title="Switch light or dark" aria-label="Switch light or dark">${ic('moon')}</button></div>
+  </aside>
+  <main class="main" id="main">
+    <div class="topbar"><button class="btn icon menu-btn" data-act="nav" aria-label="Open menu">${ic('menu')}</button><span class="crumb" id="crumb"></span><span class="grow"></span>
+      <span class="pill bg-n hide-sm num" id="asof"></span>
+      <div class="search">${ic('search')}<input id="global-search" type="search" placeholder="Search staff" autocomplete="off" aria-label="Search staff"><div class="search-pop" id="search-pop" hidden></div></div>
+    </div>
+    <div class="content" id="content"></div>
+  </main>
+  <div class="scrim" id="scrim" data-act="close"></div>
+  <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Details"></section>
+  <div class="toasts" id="toasts" aria-live="polite"></div>`;
+}
+function renderNav() {
+  const n = pending().length;
+  $('#nav').innerHTML = NAV.map(([label, all]) => [label, all.filter(n => navAllowed(n[0]))]).filter(g => g[1].length).map(([label, items]) => (label ? `<div class="nav-label">${label}</div>` : '') + items.map(([id, name, icon]) =>
+    `<a href="#${id}" class="${ui.view === id ? 'on' : ''}" ${ui.view === id ? 'aria-current="page"' : ''}>${ic(icon)}<span>${name}</span>${id === 'approvals' && n ? `<span class="count">${n}</span>` : ''}</a>`).join('')).join('');
+  $('#brand-sub').textContent = S.college.name;
+  $('#crumb').textContent = TITLES[ui.view] || '';
+  $('#asof').textContent = `${DOW[TODAY.getDay()]} ${TODAY.getDate()} ${MON[TODAY.getMonth()]} · as of ${t12(fromMin(NOW_MIN))}`;
+}
+const VIEWS = {};
+/* Animated background from ShaderGradient (dist/gradient.js), loaded only when a screen needs it. */
+let gradLoad = null, heroGrad = null;
+function loadGradient() {
+  if (!gradLoad) gradLoad = new Promise(ok => { const s = document.createElement('script'); s.src = 'gradient.js'; s.onload = () => ok(window.RollcallGradient); s.onerror = () => ok(null); document.head.appendChild(s); });
+  return gradLoad;
+}
+function mountGradient(host, preset) { host.classList.add('grad-wait'); loadGradient().then(G => { if (!G || !G.supported || !host.isConnected) return; const stop = G.mount(host, { preset }); host._stop = stop; requestAnimationFrame(() => setTimeout(() => host.classList.add('grad-on'), 120)); }); }
+/* Apple-style chrome: the bar gets its material only once content scrolls under it, the page's large title
+   moves into the bar as it scrolls away, and wide tables fade at the edge that has more to show. */
+let lastView = null, titleObs = null;
+function chrome() {
+  const main = $('#main'), bar = $('.topbar'); if (!main || !bar) return;
+  if (!main._chrome) { main._chrome = true; main.addEventListener('scroll', () => bar.classList.toggle('scrolled', main.scrollTop > 2), { passive: true }); }
+  bar.classList.toggle('scrolled', main.scrollTop > 2);
+  if (titleObs) titleObs.disconnect();
+  const h1 = $('#content .page-head h1');
+  bar.classList.toggle('has-title', !!h1);
+  if (h1 && 'IntersectionObserver' in window) {
+    titleObs = new IntersectionObserver(([en]) => bar.classList.toggle('title-up', !en.isIntersecting), { root: main, rootMargin: `-${bar.offsetHeight}px 0px 0px 0px` });
+    titleObs.observe(h1);
+  } else bar.classList.remove('title-up');
+  $$('#content .table-wrap').forEach(w => {
+    const edge = () => { const max = w.scrollWidth - w.clientWidth; w.classList.toggle('fade-r', w.scrollLeft < max - 2); w.classList.toggle('fade-l', w.scrollLeft > 2); };
+    if (!w._edge) { w._edge = true; w.addEventListener('scroll', edge, { passive: true }); }
+    edge();
+  });
+}
+addEventListener('resize', () => chrome());
+function render(keepScroll) {
+  const main = $('#main'); const y = main.scrollTop;
+  renderNav();
+  const oldHero = $('#hero-grad'); if (oldHero) oldHero.remove();
+  const content = $('#content');
+  content.innerHTML = (VIEWS[ui.view] || VIEWS.dashboard)();
+  // Animate in only when the screen changes, never on the re-render after a save.
+  if (ui.view !== lastView) { content.classList.remove('enter'); void content.offsetWidth; content.classList.add('enter'); lastView = ui.view; clearTimeout(content._enterT); content._enterT = setTimeout(() => content.classList.remove('enter'), 450); }
+  const slot = $('#hero-slot');
+  if (slot) { if (oldHero) slot.replaceWith(oldHero); else { slot.id = 'hero-grad'; mountGradient(slot, 'hero'); } }
+  else if (oldHero && oldHero._stop) oldHero._stop();
+  main.scrollTop = keepScroll ? y : 0;
+  chrome();
+}
+function go() { const h = location.hash.replace('#', ''); const first = NAV.flatMap(g => g[1]).map(n => n[0]).find(v => navAllowed(v)) || 'dashboard'; ui.view = VIEWS[h] && navAllowed(h) ? h : first; $('#app').classList.remove('nav-open'); closeSheet(); render(); }
+function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; $('#toasts').appendChild(t); setTimeout(() => t.remove(), 2600); }
+function commit(msg, logMsg) { if (logMsg) logIt(logMsg); save(); render(true); if (msg) toast(msg); }
+
+/* ---------- sheets ---------- */
+function openSheet(title, body, foot = '', wide = false) {
+  const el = $('#sheet'); el.className = 'sheet' + (wide ? ' wide' : '');
+  el.innerHTML = `<div class="sheet-head"><h2>${esc(title)}</h2><button class="btn icon sm" data-act="close" aria-label="Close">${ic('x')}</button></div><div class="sheet-body">${body}</div>${foot ? `<div class="sheet-foot">${foot}</div>` : ''}`;
+  requestAnimationFrame(() => { el.classList.add('on'); $('#scrim').classList.add('on'); });
+}
+function closeSheet() { const el = $('#sheet'); if (el) { el.classList.remove('on'); $('#scrim').classList.remove('on'); } }
+const field = (label, html, full) => `<div class="field ${full ? 'full' : ''}"><label>${label}</label>${html}</div>`;
+const inp = (id, val = '', type = 'text', extra = '') => `<input class="inp" id="${id}" type="${type}" value="${esc(val)}" ${extra}>`;
+const sel = (id, opts, val, extra = '') => `<select class="inp" id="${id}" ${extra}>${opts.map(o => { const [v, l] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(v)}" ${String(v) === String(val) ? 'selected' : ''}>${esc(l)}</option>`; }).join('')}</select>`;
+const sw = (attrs, on) => `<label class="switch"><input type="checkbox" ${on ? 'checked' : ''} ${attrs}><i></i></label>`;
+const seg = (key, opts, cur) => `<div class="seg" role="tablist">${opts.map(([v, l]) => `<button role="tab" aria-selected="${cur === v}" class="${cur === v ? 'on' : ''}" data-act="tab" data-key="${key}" data-v="${v}">${l}</button>`).join('')}</div>`;
+const val = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+const empOptions = () => active().map(e => [e.id, `${e.name} · ${e.dept}`]);
+const head = (title, sub, actions = '') => `<div class="page-head"><div><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div>${actions ? `<div class="actions">${actions}</div>` : ''}</div>`;
+const tile = (label, v, sub, icon, tone, act = '') => `<${act ? 'button' : 'div'} class="tile${String(v) === '0' ? ' zero' : ''}" ${act}><span class="k"><span class="badge bg-${tone}">${ic(icon)}</span>${label}</span><span class="v">${v}</span><span class="s">${sub}</span></${act ? 'button' : 'div'}>`;
+function copyText(text, okMsg) { const done = () => toast(okMsg); try { navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done)); } catch (e) { fallbackCopy(text, done); } }
+function fallbackCopy(text, done) { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { toast('Copy is blocked here. Select the table and copy it.'); } ta.remove(); }
+
+const ACT = {};
+document.addEventListener('click', ev => {
+  const el = ev.target.closest('[data-act]'); if (!el) { if (!ev.target.closest('.search')) ($('#search-pop') || {}).hidden = true; return; }
+  if (el.tagName === 'INPUT' && el.type === 'checkbox') return; // handled on change
+  const fn = ACT[el.dataset.act]; if (fn) { fn(el.dataset, el, ev); }
+});
+document.addEventListener('change', ev => { const el = ev.target.closest('[data-chg]'); if (el && ACT[el.dataset.chg]) ACT[el.dataset.chg](el.dataset, el, ev); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { closeSheet(); ($('#search-pop') || {}).hidden = true; } });
+ACT.close = () => closeSheet();
+ACT.nav = () => $('#app').classList.toggle('nav-open');
+ACT.tab = d => { ui.tab[d.key] = d.v; render(true); };
+ACT.theme = () => { const root = document.documentElement; const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; root.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem('rollcall-theme', root.dataset.theme); } catch (e) {} };
+ACT.setq = (d, el) => { ui.q[d.key] = el.value; render(true); };
+document.addEventListener('input', ev => {
+  const el = ev.target;
+  if (el.id === 'global-search') { const q = el.value.trim().toLowerCase(); const pop = $('#search-pop'); if (!q) { pop.hidden = true; return; } const hits = S.employees.filter(e => (e.name + e.dept + e.desig + e.code).toLowerCase().includes(q)).slice(0, 7); pop.hidden = false; pop.innerHTML = hits.length ? hits.map(e => `<button data-act="profile" data-id="${e.id}">${avatar(e)}<span><b>${esc(e.name)}</b><small>${esc(e.desig)} · ${esc(e.dept)}</small></span></button>`).join('') : `<div class="empty">No staff match “${esc(el.value)}”</div>`; }
+  if (el.dataset.live) { ui.q[el.dataset.live] = el.value; clearTimeout(ui._t); ui._t = setTimeout(() => { const pos = el.selectionStart; render(true); const again = document.getElementById(el.id); if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch (e) {} } }, 140); }
+});
+
+/* Views: dashboard, employees, attendance, shifts, leave, approvals. */
+const CATS = [['all', 'All'], ['Teaching', 'Teaching'], ['Non-teaching', 'Non-teaching'], ['Support', 'Support']];
+const byCat = (list, c) => (c && c !== 'all' ? list.filter(e => e.cat === c) : list);
+const srcLabel = { face: 'Face', card: 'RFID card', mobile: 'Mobile app', manual: 'Manual' };
+
+function attRows(list, ds) {
+  if (!list.length) return `<div class="empty">Nobody matches this filter.</div>`;
+  return `<div class="table-wrap"><table class="t"><thead><tr><th>Employee</th><th>Department</th><th>First punch</th><th>Last punch</th><th class="r">Working</th><th class="r">Break</th><th>Via</th><th>Status</th></tr></thead><tbody>${list.map(e => {
+    const rec = (S.att[ds] || {})[e.id] || {}, st = dayStatus(e, ds), late = isLate(e, rec);
+    return `<tr class="click" data-act="log" data-id="${e.id}" data-date="${ds}"><td>${person(e)}</td><td>${esc(e.dept)}</td>
+      <td class="num">${t12(rec.in)} ${late ? `<span class="pill bg-o" title="After grace time">Late</span>` : ''}</td><td class="num">${t12(rec.out)}</td>
+      <td class="r">${dur(worked(rec, ds))}</td><td class="r">${rec.in && rec.brk ? rec.brk + 'm' : '–'}</td><td class="muted">${rec.in ? srcLabel[rec.src] || '–' : '–'}</td><td>${pill(st.label, st.tone)}</td></tr>`;
+  }).join('')}</tbody></table></div>`;
+}
+
+function weekChart() {
+  const days = []; for (let d = addDays(TODAY, -1); days.length < 7; d = addDays(d, -1)) { const ds = ymd(d); if (!S.att[ds]) break; if (d.getDay() === 0 || isHoliday(ds)) continue; days.unshift(ds); }
+  const data = days.map(ds => { const due = active().filter(e => e.salaryType !== 'hourly' && !e.weekOff.includes(parseYmd(ds).getDay())); const p = due.filter(e => ['P', 'HD', 'MP'].includes(dayStatus(e, ds).code)).length; return { ds, pct: due.length ? Math.round((p / due.length) * 100) : 0 }; });
+  if (!data.length) return '<div class="empty">No history yet.</div>';
+  const W = 340, H = 170, bw = 26, gap = (W - 30 - data.length * bw) / (data.length - 1 || 1), base = 138, top = 18, lo = 60;
+  const yy = v => base - ((Math.max(lo, v) - lo) / (100 - lo)) * (base - top);
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Attendance percentage for the last ${data.length} working days">
+    ${[60, 80, 100].map(v => `<line class="grid" x1="26" x2="${W}" y1="${yy(v)}" y2="${yy(v)}"/><text x="0" y="${yy(v) + 4}">${v}%</text>`).join('')}
+    ${data.map((d, i) => { const x = 30 + i * (bw + gap), y = yy(d.pct); const dt = parseYmd(d.ds); return `<rect x="${x}" y="${y}" width="${bw}" height="${base - y}" rx="6" fill="var(--accent)" opacity="${i === data.length - 1 ? 1 : 0.55}"/><text class="val" x="${x + bw / 2}" y="${y - 5}" text-anchor="middle">${d.pct}</text><text x="${x + bw / 2}" y="${base + 15}" text-anchor="middle">${DOW[dt.getDay()]}</text><text x="${x + bw / 2}" y="${base + 28}" text-anchor="middle">${dt.getDate()}</text>`; }).join('')}</svg>`;
+}
+
+VIEWS.dashboard = () => {
+  const st = todayStats(), cat = ui.tab.dcat || 'all', f = ui.tab.dfil || 'all';
+  let list = byCat(active(), cat);
+  const code = e => { const r = (S.att[TODAY_S] || {})[e.id] || {}; const s = dayStatus(e, TODAY_S).code; return s === 'L' ? 'leave' : r.in ? 'in' : s === 'NI' ? 'notin' : 'off'; };
+  const cnt = k => list.filter(e => code(e) === k).length;
+  const shown = (f === 'all' ? list : list.filter(e => code(e) === f)).sort((a, b) => ((S.att[TODAY_S] || {})[b.id]?.in ? 1 : 0) - ((S.att[TODAY_S] || {})[a.id]?.in ? 1 : 0));
+  const hr = NOW_MIN / 60, greet = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
+  const pend = pending().slice(0, 4);
+  const deptRows = depts().map(d => { const due = active().filter(e => e.dept === d && dayStatus(e, TODAY_S).code !== 'WO' && e.salaryType !== 'hourly'); const p = due.filter(e => (S.att[TODAY_S] || {})[e.id]?.in).length; return { d, p, n: due.length }; }).filter(x => x.n).sort((a, b) => b.n - a.n).slice(0, 7);
+  return `<section class="hero"><div id="hero-slot" class="grad-host"></div><div class="hero-in"><div><h1>${greet}</h1><p>${esc(S.college.name)} · ${DOW[TODAY.getDay()]}, ${TODAY.getDate()} ${MON[TODAY.getMonth()]} ${TODAY.getFullYear()}</p><p class="hero-line">${st.checkedIn} of ${st.total} staff have punched in${pending().length ? ` · ${pending().length}&nbsp;request${pending().length > 1 ? 's' : ''}&nbsp;waiting` : ''}</p></div><div class="actions"><button class="btn" data-act="goto" data-v="staffapp">${ic('phone')}Staff app</button><button class="btn primary" data-act="empForm">${ic('plus')}Add employee</button></div></div></section>
+  <div class="tiles">
+    ${tile('Total staff', st.total, `${active().filter(e => e.cat === 'Teaching').length} teaching`, 'people', 'b', 'data-act="goto" data-v="employees"')}
+    ${tile('Working now', st.inNow, `${st.checkedIn} checked in today`, 'check', 'g')}
+    ${tile('On break', st.brk, 'Stepped out', 'clock', 'o')}
+    ${tile('On leave', st.leave, 'Approved for today', 'leaf', 'p')}
+    ${tile('Not in yet', st.notIn, `${st.late} came in late`, 'warn', 'r')}
+    ${tile('Not enrolled', st.pendingBio, 'No face or card on file', 'face', 't', 'data-act="goto" data-v="idcards"')}
+  </div>
+  <div class="grid cols-2">
+    <div class="card"><div class="card-head"><h2>Today’s attendance</h2><div class="right">${seg('dcat', CATS, cat)}</div></div>
+      <div class="card-body toolbar" style="padding-bottom:10px">
+        ${[['all', 'Everyone', list.length, ''], ['in', 'Checked in', cnt('in'), 'g'], ['notin', 'Not in yet', cnt('notin'), 'r'], ['leave', 'On leave', cnt('leave'), 'p']].map(([k, l, n, c]) => `<button class="chip ${f === k ? 'on' : ''}" data-act="tab" data-key="dfil" data-v="${k}">${c ? `<span class="dot ${c}"></span>` : ''}${l} <b>${n}</b></button>`).join('')}
+      </div>${attRows(shown.slice(0, 12), TODAY_S)}
+      ${shown.length > 12 ? `<div class="card-body" style="padding-top:12px"><button class="btn tint sm" data-act="goto" data-v="attendance">See all ${shown.length}</button></div>` : ''}</div>
+    <div class="grid" style="align-content:start">
+      <div class="card"><div class="card-head"><h2>Waiting for you</h2><div class="right"><a class="btn sm tint" href="#approvals">All ${pending().length}</a></div></div><div class="card-body">
+        ${pend.length ? pend.map(reqRow).join('') : '<div class="empty">No requests are waiting.</div>'}</div></div>
+      <div class="card"><div class="card-head"><h2>Attendance trend</h2><span class="sub">% of staff present, last working days</span></div><div class="card-body">${weekChart()}</div></div>
+      <div class="card"><div class="card-head"><h2>By department</h2><span class="sub">In today / expected</span></div><div class="card-body">
+        ${deptRows.map(x => `<div class="list-row" style="padding:7px 0"><span style="width:118px;flex:none;font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.d)}</span><span class="bar-track"><i style="width:${(x.p / x.n) * 100}%"></i></span><span class="num muted" style="width:38px;text-align:right">${x.p}/${x.n}</span></div>`).join('')}</div></div>
+    </div>
+  </div>`;
+};
+ACT.goto = d => { location.hash = d.v; };
+
+function reqRow(r) {
+  const e = emp(r.emp); if (!e) return '';
+  const what = r.kind === 'leave' ? `${S.leaveTypes.find(t => t.id === r.type)?.name || r.type} · ${niceShort(r.from)}${r.to !== r.from ? ' – ' + niceShort(r.to) : ''} (${reqDays(r)}d)` : r.kind === 'regularise' ? `Fix attendance · ${niceShort(r.date)} · ${t12(r.in)} – ${t12(r.out)}` : `Salary advance · ${inr(r.amount)}`;
+  const tone = r.status === 'approved' ? 'g' : r.status === 'rejected' ? 'r' : 'o';
+  return `<div class="list-row">${avatar(e)}<div class="mid"><b>${esc(e.name)}</b><span>${esc(what)}</span><span>“${esc(r.reason)}”</span></div>
+    ${r.status === 'pending' ? `<button class="btn sm danger" data-act="decide" data-id="${r.id}" data-v="rejected">Decline</button><button class="btn sm good" data-act="decide" data-id="${r.id}" data-v="approved">Approve</button>` : pill(r.status[0].toUpperCase() + r.status.slice(1), tone)}</div>`;
+}
+ACT.decide = d => {
+  const r = S.requests.find(x => x.id === d.id); if (!r) return; r.status = d.v; const e = emp(r.emp);
+  if (d.v === 'approved') {
+    if (r.kind === 'leave') applyLeave(r);
+    if (r.kind === 'regularise') (S.att[r.date] = S.att[r.date] || {})[r.emp] = { in: r.in, out: r.out, brk: 30, src: 'manual' };
+    if (r.kind === 'advance') S.loans.unshift({ id: 'l' + uid(), emp: r.emp, name: 'Salary advance', type: 'Advance', amount: r.amount, emi: r.amount, paid: 0, date: TODAY_S });
+  }
+  commit(d.v === 'approved' ? 'Approved' : 'Declined', `${d.v === 'approved' ? 'Approved' : 'Declined'} ${r.kind === 'leave' ? 'leave' : r.kind === 'advance' ? 'salary advance' : 'attendance correction'} for ${e.name}`);
+};
+
+/* ---------- attendance log sheet ---------- */
+ACT.log = d => {
+  const e = emp(d.id), ds = d.date, rec = (S.att[ds] || {})[e.id] || {}, st = dayStatus(e, ds), sh = shiftOf(e);
+  openSheet('Attendance log', `
+    <div class="person">${avatar(e, 'lg')}<span><b style="font-size:17px">${esc(e.name)}</b><small>${esc(e.desig)} · ${esc(e.dept)}</small><small>${nice(ds)} · ${esc(sh.name)} shift ${sh.start ? `${t12(sh.start)} – ${t12(sh.end)}` : '(flexible)'}</small></span></div>
+    <div>${pill(st.label || 'No record', st.tone)} ${isLate(e, rec) ? pill('Late arrival', 'o') : ''} ${rec.src ? pill('Via ' + srcLabel[rec.src], 'n') : ''}</div>
+    <div class="form-grid">
+      ${field('Punch in', inp('lg-in', rec.in || '', 'time'))}${field('Punch out', inp('lg-out', rec.out || '', 'time'))}
+      ${field('Break (minutes)', inp('lg-brk', rec.brk ?? 30, 'number', 'min="0" max="240"'))}
+      ${field('Or mark as leave', sel('lg-leave', [['', 'Not on leave'], ...S.leaveTypes.map(t => [t.id, t.name])], rec.leave || ''))}
+    </div>
+    <p class="muted">Changes made here are recorded in the activity log as a manual correction.</p>`,
+    `<button class="btn danger" data-act="logClear" data-id="${e.id}" data-date="${ds}">Clear record</button><button class="btn primary" data-act="logSave" data-id="${e.id}" data-date="${ds}">Save</button>`);
+};
+ACT.logSave = d => {
+  const lv = val('lg-leave'), tin = val('lg-in'), tout = val('lg-out'); const day = (S.att[d.date] = S.att[d.date] || {});
+  if (lv) day[d.id] = { leave: lv };
+  else if (tin) day[d.id] = { in: tin, out: tout, brk: Math.max(0, +val('lg-brk') || 0), src: 'manual' };
+  else { toast('Enter a punch-in time or pick a leave type'); return; }
+  closeSheet(); commit('Attendance saved', `Corrected attendance of ${emp(d.id).name} for ${nice(d.date)}`);
+};
+ACT.logClear = d => { if (S.att[d.date]) delete S.att[d.date][d.id]; closeSheet(); commit('Record cleared', `Cleared attendance of ${emp(d.id).name} for ${nice(d.date)}`); };
+
+/* ---------- employees ---------- */
+VIEWS.employees = () => {
+  const q = (ui.q.emp || '').toLowerCase(), dep = ui.q.empDept || '', cat = ui.tab.ecat || 'all';
+  let list = byCat(S.employees, cat).filter(e => (!dep || e.dept === dep) && (!q || (e.name + e.desig + e.dept + e.code).toLowerCase().includes(q)));
+  return `${head('Employees', `${active().length} active staff across ${depts().length} departments`, `<button class="btn primary" data-act="empForm">${ic('plus')}Add employee</button>`)}
+  <div class="toolbar"><input class="inp" id="emp-q" data-live="emp" value="${esc(ui.q.emp || '')}" placeholder="Search by name, code or role" style="width:min(260px,100%)" aria-label="Search employees">
+    ${sel('emp-dept', [['', 'All departments'], ...depts()], dep, 'data-chg="setq" data-key="empDept" aria-label="Department"')}<span class="grow"></span>${seg('ecat', CATS, cat)}</div>
+  <div class="card">${list.length ? `<div class="table-wrap" style="border-radius:var(--r-lg)"><table class="t"><thead><tr><th>Employee</th><th>Department</th><th>Campus</th><th>Shift</th><th>Joined</th><th class="r">Pay</th><th>Enrolment</th><th>Status</th></tr></thead><tbody>
+    ${list.map(e => `<tr class="click" data-act="profile" data-id="${e.id}"><td>${person(e)}</td><td>${esc(e.dept)}<br><small class="muted">${esc(e.cat)}</small></td><td>${esc(campusOf(e).name)}</td><td>${pill(shiftOf(e).name, shiftOf(e).color)}</td><td class="num">${nice(e.doj)}</td>
+      <td class="r">${inr(e.salary)}<small class="muted">${e.salaryType === 'hourly' ? '/hr' : '/mo'}</small></td>
+      <td>${e.face ? pill('Face', 'g') : pill('No face', 'n')} ${e.card ? pill('Card', 'b') : pill('No card', 'n')}</td><td>${e.status === 'active' ? pill('Active', 'g') : pill('Inactive', 'r')}</td></tr>`).join('')}
+  </tbody></table></div>` : '<div class="empty">No employees match. Try a different search or department.</div>'}</div>`;
+};
+ACT.profile = d => {
+  const e = emp(d.id); ($('#search-pop') || {}).hidden = true; if ($('#global-search')) $('#global-search').value = '';
+  const k = monthKey(TODAY), row = payrollRow(e, k), md = monthDays(k).days;
+  const tone = { P: 'g', HD: 'o', A: 'r', L: 'p', WO: 'n', H: 't', NI: 'n', MP: 'o', '–': 'n' };
+  openSheet('Employee', `
+    <div class="person">${avatar(e, 'lg')}<span><b style="font-size:19px">${esc(e.name)}</b><small>${esc(e.desig)} · ${esc(e.dept)}</small><small>Staff code ${e.code}</small></span></div>
+    <div>${pill(e.cat, 'b')} ${pill(shiftOf(e).name + ' shift', shiftOf(e).color)} ${e.status === 'active' ? pill('Active', 'g') : pill('Inactive', 'r')}</div>
+    <div><div class="group-title" style="margin-bottom:8px">${monthLabel(k)} so far</div>
+      <div style="display:flex;flex-wrap:wrap;gap:4px">${md.map(ds => { const s = dayStatus(e, ds); return `<button class="mc bg-${tone[s.code] || 'n'}" title="${nice(ds)}: ${esc(s.label)}" data-act="log" data-id="${e.id}" data-date="${ds}">${parseYmd(ds).getDate()}</button>`; }).join('')}</div>
+      <p class="muted" style="margin-top:8px">${row.c.P} present · ${row.c.HD} half days · ${row.c.A} absent · ${row.c.L + row.c.LWP} on leave · ${row.c.late} late</p></div>
+    <div class="inset">
+      ${[['Campus', campusOf(e).name], ['Joined', nice(e.doj)], ['Phone', e.phone || '–'], ['Email', e.email || '–'], ['Pay', `${inr(e.salary)} ${e.salaryType === 'hourly' ? 'per lecture hour' : 'per month'}`], ['Pay group', e.payGroup], ['Week off', e.weekOff.map(i => DOW[i]).join(', ') || 'None'], ['Face enrolled', e.face ? 'Yes' : 'Not yet'], ['RFID card', e.card || 'Not issued'], ['Address', [e.address, e.city, e.state, e.pin].filter(Boolean).join(', ') || '–'], ['Salary account', e.bank && e.bank.acct ? `${e.bank.bank || e.bank.ifsc} ····${e.bank.acct.slice(-4)}` : 'Not added']].map(([l, v]) => `<div class="row"><div class="l"><b>${l}</b></div><div class="v">${esc(v)}</div></div>`).join('')}
+    </div>
+    <div><div class="group-title" style="margin-bottom:8px">Leave balance</div><div class="inset">${S.leaveTypes.filter(t => t.quota && eligible(e, t)).map(t => { const u = leaveUsed(e, t.id); return `<div class="row"><div class="l"><b>${esc(t.name)}</b><span>${u} used of ${t.quota}</span></div><span class="bar-track" style="max-width:110px"><i style="width:${Math.min(100, (u / t.quota) * 100)}%"></i></span><div class="v" style="width:34px">${Math.max(0, t.quota - u)}</div></div>`; }).join('')}</div></div>`,
+    `<button class="btn ${e.status === 'active' ? 'danger' : 'good'}" data-act="empToggle" data-id="${e.id}">${e.status === 'active' ? 'Deactivate' : 'Reactivate'}</button><button class="btn" data-act="slip" data-id="${e.id}" data-k="${payMonths()[1] || k}">Payslip</button><button class="btn primary" data-act="empForm" data-id="${e.id}">Edit</button>`);
+};
+ACT.empToggle = d => { const e = emp(d.id); e.status = e.status === 'active' ? 'inactive' : 'active'; closeSheet(); commit(e.status === 'active' ? 'Reactivated' : 'Deactivated', `${e.status === 'active' ? 'Reactivated' : 'Deactivated'} ${e.name}`); };
+ACT.empForm = d => {
+  const e = d.id ? emp(d.id) : { name: '', dept: depts()[0], desig: '', cat: 'Teaching', campus: 'main', shift: 'gen', salaryType: 'monthly', salary: '', doj: TODAY_S, phone: '', email: '', payGroup: 'Teaching', pf: true, esi: false, card: '' };
+  const b = e.bank || {};
+  openSheet(d.id ? 'Edit employee' : 'Add employee', `
+    <div class="group-title">Personal</div><div class="form-grid">
+      ${field('Full name', inp('ef-name', e.name, 'text', 'placeholder="e.g. Dr. Asha Kulkarni" required'), true)}
+      ${field('Mobile number', inp('ef-phone', e.phone, 'tel'))}${field('Email', inp('ef-email', e.email, 'email'))}</div>
+    <div class="group-title">Address</div><div class="form-grid">
+      ${field('Address', inp('ef-addr', e.address, 'text', 'placeholder="House, street, area" autocomplete="street-address"'), true)}
+      ${field('PIN code', inp('ef-pin', e.pin, 'text', 'inputmode="numeric" maxlength="6" placeholder="6 digits" autocomplete="postal-code" data-chg="pinLookup"') + `<small class="hint" id="ef-pin-hint" aria-live="polite"></small>`)}
+      ${field('City / district', inp('ef-city', e.city, 'text', 'list="ef-po-list"') + '<datalist id="ef-po-list"></datalist>')}${field('State', inp('ef-state', e.state))}</div>
+    <div class="group-title">Job</div><div class="form-grid">
+      ${field('Department', `<input class="inp" id="ef-dept" list="dept-list" value="${esc(e.dept)}"><datalist id="dept-list">${depts().map(x => `<option value="${esc(x)}">`).join('')}</datalist>`)}
+      ${field('Designation', inp('ef-desig', e.desig, 'text', 'placeholder="e.g. Assistant Professor"'))}
+      ${field('Category', sel('ef-cat', ['Teaching', 'Non-teaching', 'Support'], e.cat))}${field('Campus', sel('ef-campus', S.campuses.map(c => [c.id, c.name]), e.campus))}
+      ${field('Shift', sel('ef-shift', S.shifts.map(s => [s.id, s.name + (s.start ? ` (${t12(s.start)} – ${t12(s.end)})` : ' (flexible)')]), e.shift))}${field('Date of joining', inp('ef-doj', e.doj, 'date'))}</div>
+    <div class="group-title">Salary</div><div class="form-grid">
+      ${field('Salary type', sel('ef-stype', [['monthly', 'Monthly'], ['hourly', 'Per lecture hour']], e.salaryType))}${field('Amount (₹)', inp('ef-salary', e.salary, 'number', 'min="0" step="100"'))}
+      ${field('Pay group', sel('ef-pg', ['Teaching', 'Non-teaching', 'Support Staff', 'Visiting'], e.payGroup))}${field('RFID card number', inp('ef-card', e.card, 'text', 'placeholder="Tap card on reader or type UID"'))}</div>
+    <div class="group-title">Bank account for salary</div><div class="form-grid">
+      ${field('Account number', inp('ef-acct', b.acct, 'text', 'inputmode="numeric" autocomplete="off" placeholder="9 to 18 digits"'))}
+      ${field('IFSC', inp('ef-ifsc', b.ifsc, 'text', 'maxlength="11" autocomplete="off" placeholder="e.g. SBIN0000300" style="text-transform:uppercase" data-chg="ifscLookup"') + `<small class="hint" id="ef-ifsc-hint" aria-live="polite">${b.bank ? esc(`${b.bank} · ${b.branch}`) : ''}</small>`)}
+      <input type="hidden" id="ef-bank" value="${esc(b.bank || '')}"><input type="hidden" id="ef-branch" value="${esc(b.branch || '')}"></div>
+    <div class="inset"><div class="row"><div class="l"><b>Provident Fund</b><span>12% of basic, capped at ₹15,000 basic</span></div>${sw('id="ef-pf"', e.pf)}</div><div class="row"><div class="l"><b>ESI</b><span>0.75% employee share, for gross up to ₹21,000</span></div>${sw('id="ef-esi"', e.esi)}</div></div>`,
+    `<button class="btn" data-act="close">Cancel</button><button class="btn primary" data-act="empSave" data-id="${d.id || ''}">${d.id ? 'Save changes' : 'Add employee'}</button>`);
+};
+/* Auto-fill from public APIs: bank branch from the IFSC (Razorpay IFSC), district and state from the PIN code (India Post).
+   The server proxies and caches them; offline the browser asks the APIs itself. A failed lookup never blocks saving. */
+const IFSC_RE = /^[A-Z]{4}0[A-Z0-9]{6}$/, PIN_RE = /^[1-9][0-9]{5}$/;
+async function lookup(kind, v) {
+  if (SRV) return api('GET', `/api/lookup/${kind}?${kind === 'ifsc' ? 'code' : 'pin'}=${encodeURIComponent(v)}`);
+  const r = await fetch(kind === 'ifsc' ? `https://ifsc.razorpay.com/${v}` : `https://api.postalpincode.in/pincode/${v}`);
+  if (r.status === 404) throw new Error(kind === 'ifsc' ? `No bank branch has the IFSC ${v}.` : `No post office has the PIN code ${v}.`);
+  if (!r.ok) throw new Error('lookup failed');
+  const j = await r.json();
+  if (kind === 'ifsc') return { bank: j.BANK || '', branch: j.BRANCH || '', city: j.CITY || '', state: j.STATE || '' };
+  const po = (j[0] && j[0].Status === 'Success' && j[0].PostOffice) || []; if (!po.length) throw new Error(`No post office has the PIN code ${v}.`);
+  return { district: po[0].District, state: po[0].State, offices: po.map(o => o.Name) };
+}
+const hint = (id, text, bad) => { const h = $('#' + id); if (h) { h.textContent = text; h.classList.toggle('bad', !!bad); } };
+const lookupFail = e => /^No /.test(e.message) ? e.message : 'Couldn’t look this up right now. Fill it in by hand.';
+ACT.ifscLookup = async (d, el) => {
+  const v = el.value.trim().toUpperCase(); el.value = v; $('#ef-bank').value = ''; $('#ef-branch').value = '';
+  if (!v) return hint('ef-ifsc-hint', ''); if (!IFSC_RE.test(v)) return hint('ef-ifsc-hint', 'An IFSC is 11 characters, like SBIN0000300', true);
+  hint('ef-ifsc-hint', 'Looking up branch…');
+  try { const r = await lookup('ifsc', v); if (el.value !== v) return; $('#ef-bank').value = r.bank; $('#ef-branch').value = r.branch; hint('ef-ifsc-hint', `${r.bank} · ${r.branch}${r.city ? ', ' + r.city : ''}`); }
+  catch (e) { if (el.value === v) hint('ef-ifsc-hint', lookupFail(e), true); }
+};
+ACT.pinLookup = async (d, el) => {
+  const v = el.value.trim(); if (!v) return hint('ef-pin-hint', ''); if (!PIN_RE.test(v)) return hint('ef-pin-hint', 'A PIN code is 6 digits', true);
+  hint('ef-pin-hint', 'Looking up…');
+  try {
+    const r = await lookup('pin', v); if (el.value.trim() !== v) return;
+    if (!val('ef-city')) $('#ef-city').value = r.district; if (!val('ef-state')) $('#ef-state').value = r.state;
+    $('#ef-po-list').innerHTML = [r.district, ...r.offices].map(o => `<option value="${esc(o)}">`).join('');
+    hint('ef-pin-hint', `${r.district}, ${r.state}`);
+  } catch (e) { if (el.value.trim() === v) hint('ef-pin-hint', lookupFail(e), true); }
+};
+ACT.empSave = d => {
+  const name = val('ef-name'), salary = +val('ef-salary');
+  if (!name) { toast('Enter the employee’s name'); $('#ef-name').focus(); return; }
+  if (!salary) { toast('Enter the salary amount'); $('#ef-salary').focus(); return; }
+  const acct = val('ef-acct').replace(/\s/g, ''), ifsc = val('ef-ifsc').toUpperCase(), pin = val('ef-pin');
+  if (acct && !/^\d{9,18}$/.test(acct)) { toast('A bank account number is 9 to 18 digits'); $('#ef-acct').focus(); return; }
+  if (ifsc && !IFSC_RE.test(ifsc)) { toast('An IFSC is 11 characters, like SBIN0000300'); $('#ef-ifsc').focus(); return; }
+  if (pin && !PIN_RE.test(pin)) { toast('A PIN code is 6 digits'); $('#ef-pin').focus(); return; }
+  let e = d.id ? emp(d.id) : null;
+  if (!e) { const code = S.nextCode++; e = { id: 'e' + code, code, weekOff: [0], face: false, method: 'device', perms: { mobile: false, geo: false, autoOut: false }, status: 'active', gender: '' }; S.employees.push(e); }
+  Object.assign(e, { name, phone: val('ef-phone'), email: val('ef-email'), dept: val('ef-dept') || 'Administration', desig: val('ef-desig') || 'Staff', cat: val('ef-cat'), campus: val('ef-campus'), shift: val('ef-shift'), doj: val('ef-doj') || TODAY_S, salaryType: val('ef-stype'), salary, payGroup: val('ef-pg'), card: val('ef-card'), pf: $('#ef-pf').checked, esi: $('#ef-esi').checked,
+    address: val('ef-addr'), pin, city: val('ef-city'), state: val('ef-state'), bank: acct || ifsc ? { acct, ifsc, bank: val('ef-bank'), branch: val('ef-branch') } : null });
+  closeSheet(); commit(d.id ? 'Changes saved' : `${name} added`, `${d.id ? 'Updated' : 'Added'} employee ${name}`);
+};
+
+/* ---------- attendance ---------- */
+VIEWS.attendance = () => {
+  const tab = ui.tab.att || 'daily';
+  const tabs = seg('att', [['daily', 'Daily log'], ['muster', 'Monthly muster'], ['perms', 'Permissions']], tab);
+  let body = '';
+  if (tab === 'daily') {
+    const ds = ui.q.attDate && S.att[ui.q.attDate] ? ui.q.attDate : TODAY_S, cat = ui.tab.acat || 'all';
+    const list = byCat(active(), cat); const n = list.filter(e => (S.att[ds] || {})[e.id]?.in).length;
+    body = `<div class="card"><div class="card-head"><h2>${nice(ds)}</h2><span class="sub">${n} of ${list.length} punched in</span><div class="right">
+      <button class="btn icon sm" data-act="attDay" data-n="-1" aria-label="Previous day">${ic('left')}</button><input class="inp" type="date" id="att-date" value="${ds}" max="${TODAY_S}" data-chg="setq" data-key="attDate" aria-label="Date"><button class="btn icon sm" data-act="attDay" data-n="1" aria-label="Next day" ${ds >= TODAY_S ? 'disabled' : ''}>${ic('right')}</button>${seg('acat', CATS, cat)}</div></div>${attRows(list, ds)}</div>`;
+  } else if (tab === 'muster') {
+    const months = payMonths(), k = months.includes(ui.q.mk) ? ui.q.mk : months[0], dep = ui.q.mDept || '';
+    const { days } = monthDays(k); const list = active().filter(e => !dep || e.dept === dep);
+    const tone = { P: 'g', HD: 'o', A: 'r', L: 'p', WO: 'n', H: 't', NI: 'n', MP: 'o' };
+    body = `<div class="card"><div class="card-head"><h2>Muster roll</h2><span class="sub">Tap any day to correct it</span><div class="right">${sel('m-k', months.map(m => [m, monthLabel(m)]), k, 'data-chg="setq" data-key="mk" aria-label="Month"')}${sel('m-dept', [['', 'All departments'], ...depts()], dep, 'data-chg="setq" data-key="mDept" aria-label="Department"')}</div></div>
+      <div class="card-body toolbar" style="padding-bottom:10px">${[['P', 'Present', 'g'], ['HD', 'Half day', 'o'], ['A', 'Absent', 'r'], ['L', 'Leave', 'p'], ['WO', 'Week off', 'n'], ['H', 'Holiday', 't']].map(([c, l, t]) => `<span class="pill bg-${t}">${c} · ${l}</span>`).join('')}</div>
+      <div class="table-wrap"><table class="t muster"><thead><tr><th class="stick">Employee</th>${days.map(ds => `<th>${parseYmd(ds).getDate()}<br>${DOW[parseYmd(ds).getDay()][0]}</th>`).join('')}<th>P</th><th>A</th><th>L</th></tr></thead><tbody>
+      ${list.map(e => { let p = 0, a = 0, l = 0; const cells = days.map(ds => { const s = dayStatus(e, ds); if (s.code === 'P' || s.code === 'MP') p++; else if (s.code === 'HD') p += 0.5; else if (s.code === 'A') a++; else if (s.code === 'L') l++; return `<td><button class="mc bg-${tone[s.code] || 'n'}" data-act="log" data-id="${e.id}" data-date="${ds}" title="${esc(s.label)}">${s.code === 'NI' ? '·' : s.code}</button></td>`; }).join(''); return `<tr><td class="stick">${person(e, e.dept)}</td>${cells}<td class="num"><b>${p}</b></td><td class="num">${a}</td><td class="num">${l}</td></tr>`; }).join('')}
+      </tbody></table></div></div>`;
+  } else {
+    body = `<div class="card"><div class="card-head"><h2>How each person may mark attendance</h2><span class="sub">Face and RFID terminals are always allowed</span></div><div class="table-wrap"><table class="t"><thead><tr><th>Employee</th><th>Campus</th><th>Face</th><th>RFID card</th><th class="c">Mobile app</th><th class="c">Only inside campus</th><th class="c">Auto punch-out</th></tr></thead><tbody>
+      ${active().map(e => `<tr><td>${person(e, e.dept)}</td><td>${esc(campusOf(e).name)}</td><td>${e.face ? pill('Enrolled', 'g') : pill('Pending', 'o')}</td><td class="num">${e.card ? esc(e.card) : pill('Not issued', 'o')}</td>
+        ${['mobile', 'geo', 'autoOut'].map(p => `<td class="c">${sw(`data-chg="perm" data-id="${e.id}" data-p="${p}" aria-label="${p} for ${esc(e.name)}"`, e.perms[p])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+  }
+  return `${head('Attendance', 'Punches arrive from face terminals, RFID card readers and the staff app.', tabs)}${body}`;
+};
+ACT.attDay = d => { const cur = ui.q.attDate || TODAY_S; const nx = ymd(addDays(parseYmd(cur), +d.n)); if (nx <= TODAY_S && S.att[nx]) { ui.q.attDate = nx; render(true); } else toast('No attendance recorded for that day'); };
+ACT.perm = (d, el) => { emp(d.id).perms[d.p] = el.checked; save(); };
+
+/* ---------- shifts ---------- */
+VIEWS.shifts = () => {
+  const tab = ui.tab.sh || 'shifts';
+  const tabs = seg('sh', [['shifts', 'Shifts'], ['assign', 'Assignment'], ['roster', 'Weekly roster']], tab);
+  let body = '';
+  if (tab === 'shifts') {
+    body = `<div class="grid cols-eq">${S.shifts.map(s => { const n = active().filter(e => e.shift === s.id).length; let len = s.start ? toMin(s.end) - toMin(s.start) : 0; if (len < 0) len += 1440; return `<div class="card"><div class="card-head"><span class="badge pill bg-${s.color}">${ic('clock')}</span><h2>${esc(s.name)}</h2><div class="right"><button class="btn sm" data-act="shiftForm" data-id="${s.id}">Edit</button></div></div><div class="card-body">
+      <div style="font-size:26px;font-weight:700;letter-spacing:-.03em" class="num">${s.start ? `${t12(s.start)} – ${t12(s.end)}` : 'Flexible hours'}</div><p class="muted" style="margin:4px 0 12px">${esc(s.note)}</p>
+      <div class="inset"><div class="row"><div class="l"><b>Length</b></div><div class="v">${s.start ? dur(len) : 'Varies'}</div></div><div class="row"><div class="l"><b>Assigned staff</b></div><div class="v">${n}</div></div><div class="row"><div class="l"><b>Late after</b></div><div class="v">${s.start ? t12(fromMin(toMin(s.start) + S.rules.grace)) : '–'}</div></div></div></div></div>`; }).join('')}</div>`;
+  } else if (tab === 'assign') {
+    body = `<div class="card"><div class="card-head"><h2>Shift and week-off assignment</h2></div><div class="table-wrap"><table class="t"><thead><tr><th>Employee</th><th>Punch-in campus</th><th>Week offs</th><th>Shift</th></tr></thead><tbody>
+      ${active().map(e => `<tr><td>${person(e, e.dept)}</td><td>${sel('as-c-' + e.id, S.campuses.map(c => [c.id, c.name]), e.campus, `data-chg="assign" data-id="${e.id}" data-f="campus" aria-label="Campus"`)}</td>
+        <td><span class="wk">${DOW.map((n, i) => `<button class="${e.weekOff.includes(i) ? 'on' : ''}" data-act="weekoff" data-id="${e.id}" data-i="${i}" title="${n}" aria-pressed="${e.weekOff.includes(i)}">${n[0]}</button>`).join('')}</span></td>
+        <td>${sel('as-s-' + e.id, S.shifts.map(s => [s.id, s.name]), e.shift, `data-chg="assign" data-id="${e.id}" data-f="shift" aria-label="Shift"`)}</td></tr>`).join('')}</tbody></table></div></div>`;
+  } else {
+    const off = +(ui.q.wk || 0); const mon = addDays(TODAY, -((TODAY.getDay() + 6) % 7) + off * 7); const days = [0, 1, 2, 3, 4, 5, 6].map(i => addDays(mon, i));
+    body = `<div class="card"><div class="card-head"><h2>Week of ${nice(ymd(mon))}</h2><div class="right"><button class="btn icon sm" data-act="week" data-n="-1" aria-label="Previous week">${ic('left')}</button><button class="btn sm" data-act="week" data-n="0">This week</button><button class="btn icon sm" data-act="week" data-n="1" aria-label="Next week">${ic('right')}</button></div></div>
+      <div class="table-wrap"><table class="t"><thead><tr><th class="stick">Employee</th>${days.map(d => `<th class="c">${DOW[d.getDay()]} ${d.getDate()}</th>`).join('')}</tr></thead><tbody>
+      ${active().map(e => `<tr><td class="stick">${person(e, e.dept)}</td>${days.map(d => { const ds = ymd(d), s = shiftOf(e), rec = (S.att[ds] || {})[e.id]; const h = isHoliday(ds); return `<td class="c">${rec && rec.leave ? pill('Leave', 'p') : h ? pill('Holiday', 't') : e.weekOff.includes(d.getDay()) ? '<span class="muted">Off</span>' : pill(s.name, s.color)}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+  }
+  return `${head('Shifts & Roster', 'Set working hours, then decide who works when.', tabs + `<button class="btn primary" data-act="shiftForm">${ic('plus')}New shift</button>`)}${body}`;
+};
+ACT.week = d => { ui.q.wk = +d.n === 0 ? 0 : +(ui.q.wk || 0) + +d.n; render(true); };
+ACT.assign = (d, el) => { emp(d.id)[d.f] = el.value; save(); toast('Saved'); };
+ACT.weekoff = d => { const e = emp(d.id), i = +d.i; e.weekOff = e.weekOff.includes(i) ? e.weekOff.filter(x => x !== i) : [...e.weekOff, i]; save(); render(true); };
+ACT.shiftForm = d => {
+  const s = d.id ? S.shifts.find(x => x.id === d.id) : { name: '', start: '09:00', end: '17:00', note: '', color: 'g' };
+  openSheet(d.id ? 'Edit shift' : 'New shift', `<div class="form-grid">${field('Shift name', inp('sf-name', s.name, 'text', 'placeholder="e.g. Evening college"'), true)}${field('Starts', inp('sf-start', s.start, 'time'))}${field('Ends', inp('sf-end', s.end, 'time'))}${field('Note', inp('sf-note', s.note), true)}</div><p class="muted">Leave both times empty for a flexible shift. Staff on a flexible shift are paid for the hours they punch.</p>`,
+    `<button class="btn" data-act="close">Cancel</button><button class="btn primary" data-act="shiftSave" data-id="${d.id || ''}">Save shift</button>`);
+};
+ACT.shiftSave = d => { const name = val('sf-name'); if (!name) { toast('Give the shift a name'); return; } let s = d.id ? S.shifts.find(x => x.id === d.id) : null; if (!s) { s = { id: 's' + uid(), color: ['g', 'r', 'b', 'o'][S.shifts.length % 4] }; S.shifts.push(s); } Object.assign(s, { name, start: val('sf-start'), end: val('sf-end'), note: val('sf-note') }); closeSheet(); commit('Shift saved', `Saved shift ${name}`); };
+
+/* ---------- leave & holidays ---------- */
+VIEWS.leave = () => {
+  const tab = ui.tab.lv || 'types';
+  const tabs = seg('lv', [['types', 'Leave types'], ['bal', 'Balances'], ['hol', 'Holiday calendar']], tab);
+  let body = '';
+  if (tab === 'types') {
+    body = `<div class="card"><div class="table-wrap" style="border-radius:var(--r-lg)"><table class="t"><thead><tr><th>Leave</th><th>Code</th><th>Allocation</th><th>Carry forward</th><th>Applies to</th><th>Paid</th><th class="r">Days / year</th></tr></thead><tbody>
+      ${S.leaveTypes.map(t => `<tr class="click" data-act="ltForm" data-id="${t.id}"><td><b>${esc(t.name)}</b></td><td>${pill(t.id, 'p')}</td><td>${esc(t.alloc)}</td><td>${esc(t.carry)}</td><td>${esc(t.who)}</td><td>${t.paid ? pill('Paid', 'g') : pill('Unpaid', 'r')}</td><td class="r">${t.quota || '–'}</td></tr>`).join('')}</tbody></table></div></div>`;
+  } else if (tab === 'bal') {
+    const types = S.leaveTypes.filter(t => t.quota);
+    body = `<div class="card"><div class="card-head"><h2>Balance remaining</h2><span class="sub">Calendar year ${TODAY.getFullYear()} · used / allowed</span></div><div class="table-wrap"><table class="t"><thead><tr><th>Employee</th>${types.map(t => `<th class="r">${esc(t.name)}</th>`).join('')}</tr></thead><tbody>
+      ${active().filter(e => e.salaryType !== 'hourly').map(e => `<tr class="click" data-act="profile" data-id="${e.id}"><td>${person(e, e.dept)}</td>${types.map(t => { if (!eligible(e, t)) return '<td class="r muted">–</td>'; const u = leaveUsed(e, t.id), left = t.quota - u; return `<td class="r"><b style="color:${left <= 1 ? 'var(--red)' : 'inherit'}">${Math.max(0, left)}</b> <small class="muted">${u}/${t.quota}</small></td>`; }).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+  } else {
+    const list = [...S.holidays].sort((a, b) => a.date.localeCompare(b.date));
+    body = `<div class="grid cols-2"><div class="card"><div class="card-head"><h2>Academic year ${esc(S.college.year)}</h2><span class="sub">${list.filter(h => h.on).length} holidays switched on</span></div><div class="card-body">
+      ${list.map(h => { const d = parseYmd(h.date); return `<div class="list-row"><span class="mc bg-${h.date < TODAY_S ? 'n' : 't'}" style="width:42px;height:42px;border-radius:12px;font-size:15px;flex:none">${d.getDate()}</span><div class="mid"><b>${esc(h.name)}</b><span>${DOW[d.getDay()]}, ${MON[d.getMonth()]} ${d.getFullYear()}</span></div>${sw(`data-chg="holToggle" data-date="${h.date}" aria-label="${esc(h.name)}"`, h.on)}</div>`; }).join('')}</div></div>
+      <div class="card" style="align-self:start"><div class="card-head"><h2>Add a holiday</h2></div><div class="card-body" style="display:flex;flex-direction:column;gap:12px">
+        ${field('Name', inp('hol-name', '', 'text', 'placeholder="e.g. College Foundation Day"'))}${field('Date', inp('hol-date', '', 'date'))}
+        <button class="btn primary" data-act="holAdd">Add to calendar</button><p class="muted">Holidays count as paid days in payroll. Anyone who punches in on a holiday is marked present.</p></div></div></div>`;
+  }
+  return `${head('Leave & Holidays', 'Leave rules, balances and the academic holiday calendar.', tabs + (tab === 'types' ? `<button class="btn primary" data-act="ltForm">${ic('plus')}New leave type</button>` : ''))}${body}`;
+};
+ACT.holToggle = (d, el) => { S.holidays.find(h => h.date === d.date).on = el.checked; save(); render(true); };
+ACT.holAdd = () => { const name = val('hol-name'), date = val('hol-date'); if (!name || !date) { toast('Enter a name and pick a date'); return; } S.holidays.push({ date, name, on: true }); commit('Holiday added', `Added holiday ${name}`); };
+ACT.ltForm = d => {
+  const t = d.id ? S.leaveTypes.find(x => x.id === d.id) : { id: '', name: '', quota: 6, alloc: 'Every academic year', carry: 'Lapses at year end', who: 'All staff', paid: true };
+  openSheet(d.id ? 'Edit leave type' : 'New leave type', `<div class="form-grid">${field('Name', inp('lt-name', t.name, 'text', 'placeholder="e.g. Maternity Leave"'))}${field('Short code', inp('lt-id', t.id, 'text', `maxlength="4" ${d.id ? 'disabled' : ''}`))}${field('Days per year', inp('lt-quota', t.quota, 'number', 'min="0"'))}${field('Applies to', sel('lt-who', ['All staff', 'Teaching', 'Non-teaching, Support'], t.who))}${field('Allocation', inp('lt-alloc', t.alloc), true)}${field('Carry forward', inp('lt-carry', t.carry), true)}</div>
+    <div class="inset"><div class="row"><div class="l"><b>Paid leave</b><span>Unpaid leave reduces payable days</span></div>${sw('id="lt-paid"', t.paid)}</div></div>`,
+    `<button class="btn" data-act="close">Cancel</button><button class="btn primary" data-act="ltSave" data-id="${d.id || ''}">Save</button>`);
+};
+ACT.ltSave = d => { const name = val('lt-name'); let t = d.id ? S.leaveTypes.find(x => x.id === d.id) : null; if (!name) { toast('Give the leave a name'); return; } if (!t) { const id = (val('lt-id') || name.slice(0, 2)).toUpperCase(); if (S.leaveTypes.some(x => x.id === id)) { toast(`The code ${id} is already used`); return; } t = { id }; S.leaveTypes.push(t); } Object.assign(t, { name, quota: +val('lt-quota') || 0, who: val('lt-who') || t.who, alloc: val('lt-alloc'), carry: val('lt-carry'), paid: $('#lt-paid').checked }); closeSheet(); commit('Leave type saved', `Saved leave type ${name}`); };
+
+/* ---------- approvals ---------- */
+VIEWS.approvals = () => {
+  const tab = ui.tab.ap || 'pending'; const list = S.requests.filter(r => (tab === 'pending' ? r.status === 'pending' : r.status !== 'pending'));
+  return `${head('Approvals', 'Leave, attendance corrections and salary advances raised from the staff app.', seg('ap', [['pending', `Waiting (${pending().length})`], ['done', 'Decided']], tab))}
+  <div class="card"><div class="card-body" style="padding-top:8px">${list.length ? list.map(reqRow).join('') : `<div class="empty">${tab === 'pending' ? 'Nothing is waiting. New requests from staff appear here.' : 'No decisions yet.'}</div>`}</div></div>`;
+};
+
+/* Views: payroll, loans, ID cards & devices, announcements, letters, reports, staff app, roles, activity, settings. */
+
+/* ---------- payroll ---------- */
+VIEWS.payroll = () => {
+  const months = payMonths(), k = months.includes(ui.q.pk) ? ui.q.pk : months[1] || months[0];
+  const run = runFor(k), grp = ui.q.pg || '';
+  const rows = active().filter(e => !grp || e.payGroup === grp).map(e => payrollRow(e, k));
+  const tot = rows.reduce((a, r) => { ['grossEarn', 'pf', 'esi', 'pt', 'tds', 'penalty', 'loan', 'net'].forEach(f => (a[f] = (a[f] || 0) + r[f])); return a; }, {});
+  const partial = k === monthKey(TODAY);
+  const status = run ? (run.paid ? pill('Paid on ' + niceShort(run.paid), 'g') : pill('Finalized', 'b')) : pill(partial ? 'Month in progress' : 'Draft', 'o');
+  const st = S.statutory;
+  return `${head('Payroll', 'Salaries are worked out from attendance, leave, late marks, statutory deductions and loan EMIs.', `<button class="btn" data-act="statutory">${ic('shield')}Statutory</button><button class="btn" data-act="payCopy" data-k="${k}">${ic('copy')}Copy as table</button><button class="btn" data-act="payBank" data-k="${k}">${ic('bank')}Bank transfer</button>${run ? (run.paid ? '' : `<button class="btn good" data-act="payPaid" data-k="${k}">Mark as paid</button>`) : `<button class="btn primary" data-act="payFinal" data-k="${k}" ${partial ? 'disabled title="Finish the month first"' : ''}>Finalize ${monthLabel(k)}</button>`}`)}
+  <div class="tiles">
+    ${tile('Gross earnings', inr(tot.grossEarn || 0), `${rows.length} employees`, 'rupee', 'b')}
+    ${tile('Deductions', inr((tot.pf || 0) + (tot.esi || 0) + (tot.pt || 0) + (tot.tds || 0) + (tot.penalty || 0)), 'PF, ESI, PT, TDS, late marks', 'shield', 'o')}
+    ${tile('Loan recovery', inr(tot.loan || 0), 'EMIs this month', 'bank', 'p')}
+    ${tile('Net payable', inr(tot.net || 0), monthLabel(k), 'check', 'g')}
+  </div>
+  <div class="card"><div class="card-head"><h2>${monthLabel(k)}</h2>${status}<div class="right">${sel('pay-k', months.map(m => [m, monthLabel(m)]), k, 'data-chg="setq" data-key="pk" aria-label="Month"')}${sel('pay-g', [['', 'All pay groups'], 'Teaching', 'Non-teaching', 'Support Staff', 'Visiting'], grp, 'data-chg="setq" data-key="pg" aria-label="Pay group"')}</div></div>
+    ${partial ? `<div class="card-body" style="padding-top:0"><p class="muted">This month is still running. Figures cover days up to today and will change.</p></div>` : ''}
+    <div class="table-wrap"><table class="t"><thead><tr><th class="stick">Employee</th><th class="r">Present</th><th class="r">Half</th><th class="r">Leave</th><th class="r">Absent</th><th class="r">Late</th><th class="r">Paid days</th><th class="r">Fixed pay</th><th class="r">Earned</th><th class="r">Overtime</th>
+      ${st.pf ? '<th class="r">PF</th>' : ''}${st.esi ? '<th class="r">ESI</th>' : ''}${st.pt ? '<th class="r">PT</th>' : ''}${st.tds ? '<th class="r">TDS</th>' : ''}<th class="r">Late fine</th><th class="r">Loan EMI</th><th class="r">Net pay</th></tr></thead><tbody>
+      ${rows.map(r => `<tr class="click" data-act="slip" data-id="${r.e.id}" data-k="${k}"><td class="stick">${person(r.e, r.e.payGroup)}</td><td class="r">${r.c.P}</td><td class="r">${r.c.HD}</td><td class="r">${r.c.L + r.c.LWP}</td><td class="r">${r.c.A}</td><td class="r">${r.c.late}</td>
+        <td class="r">${r.e.salaryType === 'hourly' ? r.hours + ' h' : r.paidDays + '/' + r.all}</td><td class="r">${inr(r.e.salary)}${r.e.salaryType === 'hourly' ? '/h' : ''}</td><td class="r">${inr(r.earned)}</td><td class="r">${r.ot ? inr(r.ot) : '–'}</td>
+        ${st.pf ? `<td class="r">${r.pf ? inr(r.pf) : '–'}</td>` : ''}${st.esi ? `<td class="r">${r.esi ? inr(r.esi) : '–'}</td>` : ''}${st.pt ? `<td class="r">${r.pt ? inr(r.pt) : '–'}</td>` : ''}${st.tds ? `<td class="r">${r.tds ? inr(r.tds) : '–'}</td>` : ''}
+        <td class="r">${r.penalty ? inr(r.penalty) : '–'}</td><td class="r">${r.loan ? inr(r.loan) : '–'}</td><td class="r"><b>${inr(r.net)}</b></td></tr>`).join('')}
+    </tbody><tfoot><tr><td class="stick">Total</td><td colspan="7"></td><td class="r">${inr(rows.reduce((a, r) => a + r.earned, 0))}</td><td class="r">${inr(rows.reduce((a, r) => a + r.ot, 0))}</td>${st.pf ? `<td class="r">${inr(tot.pf)}</td>` : ''}${st.esi ? `<td class="r">${inr(tot.esi)}</td>` : ''}${st.pt ? `<td class="r">${inr(tot.pt)}</td>` : ''}${st.tds ? `<td class="r">${inr(tot.tds)}</td>` : ''}<td class="r">${inr(tot.penalty)}</td><td class="r">${inr(tot.loan)}</td><td class="r">${inr(tot.net)}</td></tr></tfoot></table></div></div>
+  <div class="card"><div class="card-head"><h2>Payroll history</h2></div>${S.runs.length ? `<div class="table-wrap"><table class="t"><thead><tr><th>Month</th><th class="r">Employees</th><th class="r">Net amount</th><th>Finalized</th><th>Paid</th></tr></thead><tbody>${S.runs.map(r => `<tr class="click" data-act="setv" data-key="pk" data-v="${r.month}"><td><b>${monthLabel(r.month)}</b></td><td class="r">${r.count}</td><td class="r">${inr(r.net)}</td><td>${nice(r.on)}</td><td>${r.paid ? pill(nice(r.paid), 'g') : pill('Not yet', 'o')}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">No month has been finalized yet. Finalize a completed month to lock its figures and recover loan EMIs.</div>'}</div>`;
+};
+ACT.payFinal = d => {
+  const rows = active().map(e => payrollRow(e, d.k));
+  rows.forEach(r => S.loans.filter(l => l.emp === r.e.id && l.amount - l.paid > 0).forEach(l => (l.paid = Math.min(l.amount, l.paid + l.emi))));
+  S.runs.unshift({ month: d.k, count: rows.length, net: rows.reduce((a, r) => a + r.net, 0), on: TODAY_S, paid: '', slips: Object.fromEntries(rows.map(r => [r.e.id, { net: r.net }])) });
+  commit(`${monthLabel(d.k)} finalized`, `Finalized payroll for ${monthLabel(d.k)}`);
+};
+ACT.payPaid = d => { runFor(d.k).paid = TODAY_S; commit('Marked as paid', `Marked ${monthLabel(d.k)} salaries as paid`); };
+ACT.payCopy = d => { const rows = active().map(e => payrollRow(e, d.k)); const h = ['Code', 'Name', 'Department', 'Paid days', 'Earned', 'Overtime', 'PF', 'ESI', 'PT', 'TDS', 'Late fine', 'Loan EMI', 'Net pay']; copyText([h, ...rows.map(r => [r.e.code, r.e.name, r.e.dept, r.e.salaryType === 'hourly' ? r.hours + 'h' : r.paidDays, r.earned, r.ot, r.pf, r.esi, r.pt, r.tds, r.penalty, r.loan, r.net])].map(x => x.join('\t')).join('\n'), 'Copied. Paste into Excel or Google Sheets.'); };
+/* Salary transfer list for the bank's bulk-payment upload: name, account, IFSC, amount, narration. */
+ACT.payBank = d => {
+  const rows = active().map(e => payrollRow(e, d.k)).filter(r => r.net > 0), ok = rows.filter(r => r.e.bank && r.e.bank.acct && r.e.bank.ifsc), miss = rows.filter(r => !ok.includes(r));
+  openSheet(`Bank transfer · ${monthLabel(d.k)}`, `
+    <div class="tiles" style="grid-template-columns:repeat(2,1fr)">${tile('Ready to pay', inr(ok.reduce((a, r) => a + r.net, 0)), `${ok.length} accounts`, 'bank', 'g')}${tile('Missing bank details', String(miss.length), miss.length ? 'Paid another way' : 'Everyone is set', 'warn', miss.length ? 'o' : 'g')}</div>
+    ${miss.length ? `<div><div class="group-title" style="margin-bottom:8px">Add bank details for</div><div class="inset">${miss.map(r => `<div class="row click" data-act="empForm" data-id="${r.e.id}"><div class="l"><b>${esc(r.e.name)}</b><span>${esc(r.e.dept)}</span></div><div class="v">${inr(r.net)}</div></div>`).join('')}</div></div>` : ''}
+    <div><div class="group-title" style="margin-bottom:8px">Transfers</div><div class="inset">${ok.map(r => `<div class="row"><div class="l"><b>${esc(r.e.name)}</b><span>${esc(r.e.bank.bank || r.e.bank.ifsc)} ····${esc(r.e.bank.acct.slice(-4))} · ${esc(r.e.bank.ifsc)}</span></div><div class="v">${inr(r.net)}</div></div>`).join('') || '<div class="row"><div class="l"><span>No one has bank details yet. Add them from each employee’s profile.</span></div></div>'}</div></div>
+    <p class="muted">“Copy for bank upload” copies one line per transfer: beneficiary name, account number, IFSC, amount and narration. Paste it into your bank’s bulk-payment template.</p>`,
+    `<button class="btn" data-act="close">Close</button><button class="btn primary" data-act="payBankCopy" data-k="${d.k}" ${ok.length ? '' : 'disabled'}>${ic('copy')}Copy for bank upload</button>`);
+};
+ACT.payBankCopy = d => {
+  const rows = active().map(e => payrollRow(e, d.k)).filter(r => r.net > 0 && r.e.bank && r.e.bank.acct && r.e.bank.ifsc);
+  copyText([['Beneficiary name', 'Account number', 'IFSC', 'Amount', 'Narration'], ...rows.map(r => [r.e.name, r.e.bank.acct, r.e.bank.ifsc, Math.round(r.net), `Salary ${monthLabel(d.k)}`])].map(x => x.join('\t')).join('\n'), `Copied ${rows.length} transfers.`);
+};
+ACT.statutory = () => {
+  const s = S.statutory, row = (k, t, d) => `<div class="row"><div class="l"><b>${t}</b><span>${d}</span></div>${sw(`data-chg="statSet" data-k="${k}"`, s[k])}</div>`;
+  openSheet('Statutory compliance', `<div class="inset">${row('pf', 'Provident Fund', '12% of basic pay, basic capped at ₹15,000')}${row('esi', 'Employees’ State Insurance', '0.75% for staff with gross up to ₹21,000')}${row('pt', 'Professional Tax', '₹200 a month above ₹10,000 (Maharashtra slab)')}${row('lwf', 'Labour Welfare Fund', 'Deducted in June and December')}${row('gratuity', 'Gratuity', 'Accrued for staff with 5+ years of service')}${row('tds', 'Income tax (TDS)', 'New regime, spread across the year')}</div>
+    <p class="muted">These rates follow current government rules. Changing them affects the cost-to-college figures in payroll.</p>`);
+};
+ACT.statSet = (d, el) => { S.statutory[d.k] = el.checked; save(); render(true); };
+ACT.slip = d => {
+  const e = emp(d.id), r = payrollRow(e, d.k), c = S.college;
+  const earn = e.salaryType === 'hourly' ? [['Lecture hours (' + r.hours + ' h × ' + inr(e.salary) + ')', r.earned]] : [['Basic', r.basic], ['Dearness allowance', r.da], ['House rent allowance', r.hra], ['Special allowance', r.special], ['Overtime', r.ot]];
+  const ded = [['Provident Fund', r.pf], ['ESI', r.esi], ['Professional Tax', r.pt], ['Income tax (TDS)', r.tds], ['Late-mark fine', r.penalty], ['Loan / advance EMI', r.loan]].filter(x => x[1]);
+  const loans = S.loans.filter(l => l.emp === e.id);
+  openSheet('Payslip', `<div class="paper"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h3>${esc(c.name)}</h3><div class="muted">${esc(c.address)}</div></div><div style="text-align:right"><b>Payslip</b><div class="muted">${monthLabel(d.k)}</div></div></div>
+    <div class="kv">${[['Name', e.name], ['Code', e.code], ['Designation', e.desig], ['Department', e.dept], ['Paid days', e.salaryType === 'hourly' ? r.hours + ' h' : `${r.paidDays} of ${r.all}`], ['Pay group', e.payGroup], ['Present', r.c.P], ['Leave', r.c.L + r.c.LWP], ...(e.bank && e.bank.acct ? [['Paid to', `${e.bank.bank || e.bank.ifsc} ····${e.bank.acct.slice(-4)}`]] : [])].map(([k, v]) => `<div><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px"><table><tr><th>Earnings</th><th class="r">₹</th></tr>${earn.map(([k, v]) => `<tr><td>${k}</td><td class="r">${Math.round(v).toLocaleString('en-IN')}</td></tr>`).join('')}<tr><th>Gross</th><th class="r">${Math.round(r.grossEarn).toLocaleString('en-IN')}</th></tr></table>
+    <table><tr><th>Deductions</th><th class="r">₹</th></tr>${ded.map(([k, v]) => `<tr><td>${k}</td><td class="r">${Math.round(v).toLocaleString('en-IN')}</td></tr>`).join('') || '<tr><td class="muted">None</td><td></td></tr>'}<tr><th>Total</th><th class="r">${Math.round(r.deduct).toLocaleString('en-IN')}</th></tr></table></div>
+    <div class="net"><span>Net pay</span><b>${inr(r.net)}</b></div>
+    ${S.payslip.showLoan && loans.length ? `<p style="margin-top:14px"><b>Loans and advances</b></p><table><tr><th>Loan</th><th class="r">Amount</th><th class="r">Repaid</th><th class="r">Balance</th></tr>${loans.map(l => `<tr><td>${esc(l.name)}</td><td class="r">${l.amount.toLocaleString('en-IN')}</td><td class="r">${l.paid.toLocaleString('en-IN')}</td><td class="r">${(l.amount - l.paid).toLocaleString('en-IN')}</td></tr>`).join('')}</table>` : ''}
+    <p class="muted" style="margin-top:12px">Net pay = gross earnings − total deductions. This is a computer-generated payslip.</p></div>`, '', true);
+};
+
+/* ---------- loans ---------- */
+VIEWS.loans = () => {
+  const list = S.loans, open = list.filter(l => l.amount > l.paid);
+  return `${head('Loans & Advances', 'Loans are recovered in monthly instalments. Advances are recovered from the next salary.', `<button class="btn primary" data-act="loanForm">${ic('plus')}Add loan or advance</button>`)}
+  <div class="tiles">${tile('Active', open.length, 'Loans and advances', 'bank', 'b')}${tile('Given out', inr(list.reduce((a, l) => a + l.amount, 0)), 'Total amount', 'rupee', 'p')}${tile('Recovered', inr(list.reduce((a, l) => a + l.paid, 0)), 'Through payroll', 'check', 'g')}${tile('Outstanding', inr(list.reduce((a, l) => a + l.amount - l.paid, 0)), 'Still to recover', 'clock', 'o')}</div>
+  <div class="card">${list.length ? `<div class="table-wrap" style="border-radius:var(--r-lg)"><table class="t"><thead><tr><th>Employee</th><th>Name</th><th>Type</th><th>Given on</th><th class="r">Amount</th><th class="r">Monthly EMI</th><th>Repaid</th><th class="r">Balance</th><th></th></tr></thead><tbody>
+    ${list.map(l => { const e = emp(l.emp); if (!e) return ''; const pct = (l.paid / l.amount) * 100; return `<tr><td>${person(e, e.dept)}</td><td>${esc(l.name)}</td><td>${pill(l.type, l.type === 'Loan' ? 'b' : 'p')}</td><td class="num">${nice(l.date)}</td><td class="r">${inr(l.amount)}</td><td class="r">${inr(l.emi)}</td><td><span style="display:flex;align-items:center;gap:8px;min-width:130px"><span class="bar-track"><i style="width:${pct}%;background:${pct >= 100 ? '#34c759' : 'var(--accent)'}"></i></span><small class="num muted">${Math.round(pct)}%</small></span></td><td class="r"><b>${inr(l.amount - l.paid)}</b></td><td>${l.amount > l.paid ? `<button class="btn sm" data-act="loanPay" data-id="${l.id}">Record repayment</button>` : pill('Closed', 'g')}</td></tr>`; }).join('')}</tbody></table></div>` : '<div class="empty">No loans or advances yet.</div>'}</div>`;
+};
+ACT.loanForm = () => openSheet('Add loan or advance', `<div class="form-grid">${field('Employee', sel('ln-emp', empOptions(), ''), true)}${field('Name', inp('ln-name', '', 'text', 'placeholder="e.g. Medical loan"'), true)}${field('Type', sel('ln-type', ['Loan', 'Advance'], 'Loan'))}${field('Amount (₹)', inp('ln-amt', '', 'number', 'min="0" step="500"'))}${field('Monthly instalment (₹)', inp('ln-emi', '', 'number', 'min="0" step="500"'))}${field('Given on', inp('ln-date', TODAY_S, 'date'))}</div><p class="muted">The instalment is deducted automatically each time payroll is finalized. For an advance, set the instalment equal to the amount.</p>`, `<button class="btn" data-act="close">Cancel</button><button class="btn primary" data-act="loanSave">Add</button>`);
+ACT.loanSave = () => { const amt = +val('ln-amt'), emi = +val('ln-emi') || amt; if (!amt) { toast('Enter the amount'); return; } const e = emp(val('ln-emp')); S.loans.unshift({ id: 'l' + uid(), emp: e.id, name: val('ln-name') || (val('ln-type') === 'Loan' ? 'Loan' : 'Salary advance'), type: val('ln-type'), amount: amt, emi: Math.min(emi, amt), paid: 0, date: val('ln-date') || TODAY_S }); closeSheet(); commit('Added', `Gave ${val('ln-type').toLowerCase()} of ${inr(amt)} to ${e.name}`); };
+ACT.loanPay = d => { const l = S.loans.find(x => x.id === d.id); openSheet('Record repayment', `<p>${esc(emp(l.emp).name)} · ${esc(l.name)} · balance ${inr(l.amount - l.paid)}</p>${field('Amount received (₹)', inp('lp-amt', Math.min(l.emi, l.amount - l.paid), 'number', 'min="0"'))}`, `<button class="btn" data-act="close">Cancel</button><button class="btn primary" data-act="loanPaySave" data-id="${l.id}">Record</button>`); };
+ACT.loanPaySave = d => { const l = S.loans.find(x => x.id === d.id), a = +val('lp-amt'); if (!a) { toast('Enter an amount'); return; } l.paid = Math.min(l.amount, l.paid + a); closeSheet(); commit('Repayment recorded', `Recorded ${inr(a)} repayment from ${emp(l.emp).name}`); };
+
+/* ---------- ID cards & devices ---------- */
+function idCard(e) {
+  const c = S.college;
+  return `<div style="width:220px;border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow);border:1px solid var(--line);flex:none">
+    <div style="background:linear-gradient(160deg,#3f9a5f,#1a5c33);color:#fff;padding:10px 12px;display:flex;align-items:center;gap:8px"><span style="width:26px;height:26px;border-radius:7px;background:rgba(255,255,255,.2);display:grid;place-items:center">${ic('cap')}</span><span style="min-width:0"><b style="display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.name)}</b><small style="opacity:.85;font-size:10.5px">Staff identity card</small></span></div>
+    <div style="padding:14px 12px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center">${avatar(e, 'lg')}<b style="font-size:14px">${esc(e.name)}</b><small class="muted">${esc(e.desig)}<br>${esc(e.dept)}</small>
+      <div style="display:flex;justify-content:space-between;width:100%;font-size:11px;margin-top:6px"><span class="muted">Code</span><b class="num">${e.code}</b></div><div style="display:flex;justify-content:space-between;width:100%;font-size:11px"><span class="muted">Valid till</span><b>${MON[5]} ${TODAY.getFullYear() + 1}</b></div>
+      <div style="display:flex;align-items:center;gap:6px;margin-top:6px;font-size:10.5px;color:var(--fg-3)">${ic('wifi')}<span class="num">${e.card ? 'RFID ' + esc(e.card) : 'No RFID chip linked'}</span></div></div></div>`;
+}
+VIEWS.idcards = () => {
+  const tab = ui.tab.id || 'enrol', list = active();
+  const tabs = seg('id', [['enrol', 'Face & card enrolment'], ['devices', 'Devices'], ['cards', 'ID card designs']], tab);
+  let body = '';
+  if (tab === 'enrol') {
+    const q = (ui.q.idq || '').toLowerCase(), f = ui.tab.idf || 'all';
+    const shown = list.filter(e => (!q || (e.name + e.dept).toLowerCase().includes(q)) && (f === 'all' || (f === 'pending' && (!e.face || !e.card))));
+    body = `<div class="tiles">${tile('Face enrolled', list.filter(e => e.face).length + ' / ' + list.length, 'Can punch by face', 'face', 'g')}${tile('RFID cards issued', list.filter(e => e.card).length + ' / ' + list.length, 'Tap to punch', 'card', 'b')}${tile('Not enrolled at all', list.filter(e => !e.face && !e.card).length, 'Cannot punch on terminals', 'warn', 'r')}</div>
+    <div class="card"><div class="card-head"><h2>Enrolment</h2><div class="right"><input class="inp" id="id-q" data-live="idq" value="${esc(ui.q.idq || '')}" placeholder="Search" aria-label="Search staff">${seg('idf', [['all', 'Everyone'], ['pending', 'Incomplete']], f)}</div></div>
+      <div class="table-wrap"><table class="t"><thead><tr><th>Employee</th><th>Campus</th><th>Face</th><th>RFID card</th><th></th></tr></thead><tbody>
+      ${shown.map(e => `<tr><td>${person(e, e.dept)}</td><td>${esc(campusOf(e).name)}</td><td>${e.face ? pill('Enrolled', 'g') : `<button class="btn sm tint" data-act="enrolFace" data-id="${e.id}">${ic('face')}Enrol face</button>`}</td><td class="num">${e.card ? pill(e.card, 'b') : `<button class="btn sm tint" data-act="enrolCard" data-id="${e.id}">${ic('card')}Link card</button>`}</td><td><button class="btn sm" data-act="idPreview" data-id="${e.id}">ID card</button></td></tr>`).join('')}</tbody></table></div></div>`;
+  } else if (tab === 'devices') {
+    body = `<div class="grid cols-eq">${S.devices.map(dv => `<div class="card"><div class="card-head"><span class="pill bg-${dv.online ? 'g' : 'r'}">${dv.online ? 'Online' : 'Offline'}</span><h2>${esc(dv.name)}</h2></div><div class="card-body">
+      <div class="inset"><div class="row"><div class="l"><b>Type</b></div><div class="v">${esc(dv.kind)}</div></div><div class="row"><div class="l"><b>Campus</b></div><div class="v">${esc((S.campuses.find(c => c.id === dv.campus) || {}).name || '')}</div></div><div class="row"><div class="l"><b>Last sync</b></div><div class="v">${dv.sync < 60 ? dv.sync + ' min ago' : Math.round(dv.sync / 60) + ' h ago'}</div></div><div class="row"><div class="l"><b>Punches held on device</b><span>Stored offline, uploaded when the network returns</span></div><div class="v">${dv.pending}</div></div></div>
+      <div style="display:flex;gap:8px;margin-top:12px"><button class="btn sm ${dv.online ? '' : 'primary'}" data-act="devSync" data-id="${dv.id}">Sync now</button></div></div></div>`).join('')}
+      <div class="card"><div class="card-head"><h2>What the terminals do</h2></div><div class="card-body"><div class="inset">${[['Face recognition with liveness check', 'Rejects photos and videos held up to the camera'], ['RFID / NFC card tap', 'Works with the staff ID card'], ['Voice greeting with name', 'Confirms the punch out loud'], ['Offline storage', 'Keeps punches during network cuts and uploads them later']].map(([a, b]) => `<div class="row"><div class="l"><b>${a}</b><span>${b}</span></div></div>`).join('')}</div></div></div></div>`;
+  } else {
+    body = `<div class="card"><div class="card-head"><h2>Staff ID cards</h2><span class="sub">The RFID chip in each card is what staff tap at the terminals</span></div><div class="card-body"><div style="display:flex;flex-wrap:wrap;gap:16px">${list.slice(0, 8).map(idCard).join('')}</div></div></div>`;
+  }
+  return `${head('ID Cards & Devices', 'Enrol faces, link RFID cards and watch the attendance terminals.', tabs)}${body}`;
+};
+ACT.enrolFace = d => { const e = emp(d.id); e.face = true; commit(`${e.name.split(' ')[0]}’s face enrolled`, `Enrolled face for ${e.name}`); };
+ACT.enrolCard = d => { const e = emp(d.id); openSheet('Link RFID card', `<p>Tap the new card on any reader, or type the number printed on it.</p>${field('Card number', inp('rf-uid', '04:' + [0, 0, 0].map(() => pad(Math.floor(Math.random() * 99))).join(':'), 'text'))}`, `<button class="btn" data-act="close">Cancel</button><button class="btn primary" data-act="cardSave" data-id="${e.id}">Link card</button>`); };
+ACT.cardSave = d => { const e = emp(d.id), u = val('rf-uid').toUpperCase(); if (!u) { toast('Enter the card number'); return; } if (S.employees.some(x => x.card === u && x.id !== e.id)) { toast('That card is already linked to someone else'); return; } e.card = u; closeSheet(); commit('Card linked', `Linked RFID card ${u} to ${e.name}`); };
+ACT.idPreview = d => openSheet('ID card', `<div style="display:flex;justify-content:center;padding:10px">${idCard(emp(d.id))}</div>`);
+ACT.devSync = d => { const dv = S.devices.find(x => x.id === d.id); const n = dv.pending; dv.online = true; dv.sync = 0; dv.pending = 0; commit(n ? `${n} punches uploaded` : 'Up to date', `Synced ${dv.name}${n ? `, ${n} offline punches uploaded` : ''}`); };
+
+/* ---------- announcements ---------- */
+VIEWS.notices = () => {
+  const tab = ui.tab.nt || 'all', list = S.announcements.filter(a => tab === 'all' || a.status === tab);
+  const tone = { General: 'b', Exam: 'p', Event: 'g', Emergency: 'r' };
+  return `${head('Announcements', 'Notices go to the staff app the moment you publish them.', seg('nt', [['all', 'All'], ['Published', 'Published'], ['Draft', 'Drafts']], tab) + `<button class="btn primary" data-act="noteForm">${ic('plus')}New announcement</button>`)}
+  <div class="grid cols-eq">${list.map(a => `<div class="card"><div class="card-head">${pill(a.cat, tone[a.cat] || 'n')}${pill(a.status, a.status === 'Published' ? 'g' : 'n')}<span class="sub" style="margin-left:auto">${nice(a.on)}</span></div><div class="card-body"><h2 style="font-size:16px;margin-bottom:6px">${esc(a.title)}</h2><p class="muted">${esc(a.body)}</p><p style="margin-top:10px;font-size:12.5px"><b>To:</b> ${esc(a.audience)}</p>
+    <div style="display:flex;gap:8px;margin-top:12px">${a.status === 'Draft' ? `<button class="btn sm primary" data-act="notePub" data-id="${a.id}">Publish</button>` : ''}<button class="btn sm danger" data-act="noteDel" data-id="${a.id}">Delete</button></div></div></div>`).join('') || '<div class="card"><div class="empty">Nothing here yet.</div></div>'}</div>`;
+};
+ACT.noteForm = () => openSheet('New announcement', `${aiBox('notice', 'What is it about? e.g. Campus closed Monday for elections, classes move online')}<div class="form-grid">${field('Title', inp('nt-title', '', 'text', 'placeholder="e.g. Staff meeting on Friday"'), true)}${field('Category', sel('nt-cat', ['General', 'Exam', 'Event', 'Emergency'], 'General'))}${field('Send to', sel('nt-aud', ['All staff', 'Teaching', 'Non-teaching', 'Support', 'Hostel', ...depts()], 'All staff'))}${field('Message', '<textarea class="inp" id="nt-body" rows="6"></textarea>', true)}</div>`, `<button class="btn" data-act="noteSave" data-v="Draft">Save draft</button><button class="btn primary" data-act="noteSave" data-v="Published">Publish</button>`);
+ACT.noteSave = d => { const title = val('nt-title'); if (!title) { toast('Add a title'); return; } S.announcements.unshift({ id: 'a' + uid(), title, body: val('nt-body'), cat: val('nt-cat'), audience: val('nt-aud'), status: d.v, on: TODAY_S }); closeSheet(); commit(d.v === 'Published' ? 'Published' : 'Draft saved', `${d.v === 'Published' ? 'Published' : 'Drafted'} announcement “${title}”`); };
+ACT.notePub = d => { const a = S.announcements.find(x => x.id === d.id); a.status = 'Published'; a.on = TODAY_S; commit('Published', `Published announcement “${a.title}”`); };
+ACT.noteDel = d => { const a = S.announcements.find(x => x.id === d.id); openSheet('Delete announcement?', `<p>“${esc(a.title)}” will be removed from the staff app.</p>`, `<button class="btn" data-act="close">Keep it</button><button class="btn danger" data-act="noteDelYes" data-id="${a.id}">Delete</button>`); };
+ACT.noteDelYes = d => { const a = S.announcements.find(x => x.id === d.id); S.announcements = S.announcements.filter(x => x.id !== d.id); closeSheet(); commit('Deleted', `Deleted announcement “${a.title}”`); };
+
+/* ---------- letters ---------- */
+const LETTERS = {
+  appointment: ['Appointment letter', (e, c) => `Date: ${nice(TODAY_S)}\n\nTo,\n${e.name}\n\nSubject: Appointment as ${e.desig}\n\nDear ${e.name.split(' ').slice(-1)[0] === e.name ? e.name : e.name},\n\nWe are pleased to appoint you as ${e.desig} in the Department of ${e.dept} at ${c.name}, with effect from ${nice(e.doj)}.\n\nYour ${e.salaryType === 'hourly' ? 'remuneration will be ' + inr(e.salary) + ' per lecture hour' : 'monthly gross salary will be ' + inr(e.salary)}, subject to statutory deductions. You will be on probation for one year from the date of joining. Your working hours follow the ${shiftOf(e).name} shift${shiftOf(e).start ? ' (' + t12(shiftOf(e).start) + ' to ' + t12(shiftOf(e).end) + ')' : ''}.\n\nPlease sign and return a copy of this letter as your acceptance.\n\nFor ${c.name}\n\n\nPrincipal`],
+  experience: ['Experience certificate', (e, c) => `Date: ${nice(TODAY_S)}\n\nTO WHOMSOEVER IT MAY CONCERN\n\nThis is to certify that ${e.name} (Staff code ${e.code}) has been working with ${c.name} as ${e.desig} in the Department of ${e.dept} since ${nice(e.doj)}.\n\nDuring this period we found ${e.name} sincere, punctual and dedicated to the responsibilities entrusted.\n\nWe wish ${e.name} every success.\n\nFor ${c.name}\n\n\nRegistrar`],
+  salary: ['Salary certificate', (e, c) => `Date: ${nice(TODAY_S)}\n\nTO WHOMSOEVER IT MAY CONCERN\n\nThis is to certify that ${e.name} (Staff code ${e.code}) is a permanent employee of ${c.name}, working as ${e.desig} in the Department of ${e.dept} since ${nice(e.doj)}.\n\nThe present gross monthly salary is ${inr(e.salary)}.\n\nThis certificate is issued on request for submission to the bank.\n\nFor ${c.name}\n\n\nAccounts Officer`],
+  relieving: ['Relieving letter', (e, c) => `Date: ${nice(TODAY_S)}\n\nTo,\n${e.name}\n\nSubject: Relieving letter\n\nWith reference to your resignation, you are relieved from your duties as ${e.desig}, Department of ${e.dept}, at the close of working hours on ${nice(TODAY_S)}.\n\nAll dues have been settled and no amount is outstanding. We thank you for your service to ${c.name}.\n\nFor ${c.name}\n\n\nPrincipal`],
+};
+VIEWS.letters = () => {
+  const k = ui.q.lt || 'appointment', id = ui.q.le && emp(ui.q.le) ? ui.q.le : active()[3].id, e = emp(id);
+  const text = LETTERS[k][1](e, S.college);
+  return `${head('Letters', 'HR letters filled in from employee records.', '')}
+  <div class="grid cols-2 letters-grid"><div class="card" style="align-self:start"><div class="card-head"><h2>Template</h2></div><div class="card-body" style="display:flex;flex-direction:column;gap:12px">
+    ${Object.entries(LETTERS).map(([key, [name]]) => `<button class="chip ${k === key ? 'on' : ''}" style="justify-content:flex-start;padding:9px 14px" data-act="setv" data-key="lt" data-v="${key}">${ic('doc')}${name}</button>`).join('')}
+    ${field('Employee', sel('lt-emp', empOptions(), id, 'data-chg="setq" data-key="le"'))}${AI_READY ? `<div class="group-title" style="margin-top:4px">Or write a custom letter</div>${aiBox('letter', 'e.g. Appreciation for running the NAAC visit')}` : ''}</div></div>
+  <div class="card"><div class="card-head"><h2>${LETTERS[k][0]}</h2><div class="right"><button class="btn sm primary" data-act="letterCopy">${ic('copy')}Copy text</button></div></div><div class="card-body"><div class="paper letter" id="letter-text">${esc(text)}</div></div></div></div>`;
+};
+/* "Write with AI": shown only when the server has an OpenAI-compatible gateway set up (AI_BASE_URL, e.g. OmniRoute). */
+const aiBox = (kind, ph) => AI_READY ? `<div class="ai-box"><span class="badge bg-p">${ic('spark')}</span><input class="inp" id="ai-ask" placeholder="${esc(ph)}" aria-label="Describe the draft"><button class="btn" data-act="aiDraft" data-v="${kind}" id="ai-go">Write with AI</button></div>` : '';
+ACT.aiDraft = async d => {
+  const ask = val('ai-ask'), btn = $('#ai-go'); if (ask.length < 4) { toast('Say what the draft should be about'); $('#ai-ask').focus(); return; }
+  let prompt = ask;
+  if (d.v === 'letter') { const e = emp(ui.q.le && emp(ui.q.le) ? ui.q.le : active()[3].id); prompt = `Letter for ${e.name}, ${e.desig}, ${e.dept} department, staff code ${e.code}, joined ${nice(e.doj)}. Request: ${ask}`; }
+  btn.disabled = true; btn.textContent = 'Writing…';
+  try {
+    const r = await api('POST', '/api/ai', { kind: d.v, prompt });
+    if (d.v === 'notice') { if (r.title) $('#nt-title').value = r.title; $('#nt-body').value = r.body; }
+    else { const el = $('#letter-text'); el.textContent = r.body; el.contentEditable = 'true'; el.focus(); }
+    toast('Draft ready. Read it through before you use it.');
+  } catch (e) { toast(e.message || 'The AI service did not answer'); }
+  if (btn.isConnected) { btn.disabled = false; btn.textContent = 'Write with AI'; }
+};
+ACT.letterCopy = () => copyText($('#letter-text').textContent, 'Letter copied');
+
+/* ---------- reports ---------- */
+const REPORTS = {
+  late: ['Late arrivals', 'Who came in after grace time this month', k => { const rows = active().map(e => { const r = payrollRow(e, k); return [e, r.c.late]; }).filter(x => x[1]).sort((a, b) => b[1] - a[1]); return [['Employee', 'Department', 'Shift', 'Late days', 'Fine'], rows.map(([e, n]) => [e.name, e.dept, shiftOf(e).name, n, inr(Math.max(0, n - S.rules.lateAllowed) * S.rules.latePenalty)])]; }],
+  hours: ['Working hours', 'Total hours and overtime per person this month', k => [['Employee', 'Department', 'Days worked', 'Hours', 'Avg per day', 'Overtime'], active().map(e => { const r = payrollRow(e, k); const dd = r.c.P + r.c.HD; return [e.name, e.dept, dd, (r.c.mins / 60).toFixed(1), dd ? dur(r.c.mins / dd) : '–', dur(r.c.ot)]; })]],
+  leave: ['Leave taken', 'Leave days by type this month', k => { const types = S.leaveTypes.filter(t => t.id !== 'CO'); const rows = active().map(e => { const { days } = monthDays(k); const c = {}; days.forEach(ds => { const l = (S.att[ds] || {})[e.id]?.leave; if (l) c[l] = (c[l] || 0) + 1; }); return [e, c]; }).filter(x => Object.keys(x[1]).length); return [['Employee', 'Department', ...types.map(t => t.id), 'Total'], rows.map(([e, c]) => [e.name, e.dept, ...types.map(t => c[t.id] || 0), Object.values(c).reduce((a, b) => a + b, 0)])]; }],
+  dept: ['Department summary', 'Attendance rate by department this month', k => [['Department', 'Staff', 'Present days', 'Absent days', 'Leave days', 'Attendance'], depts().map(d => { const rs = active().filter(e => e.dept === d && e.salaryType !== 'hourly').map(e => payrollRow(e, k)); const p = rs.reduce((a, r) => a + r.c.P + r.c.HD * 0.5, 0), a = rs.reduce((x, r) => x + r.c.A, 0), l = rs.reduce((x, r) => x + r.c.L + r.c.LWP, 0); return [d, rs.length, p, a, l, p + a + l ? Math.round((p / (p + a + l)) * 100) + '%' : '–']; }).filter(r => r[1])]],
+  missing: ['Missing punches', 'Days with a punch-in but no punch-out', k => { const out = []; monthDays(k).days.forEach(ds => active().forEach(e => { if (dayStatus(e, ds).code === 'MP') out.push([nice(ds), e.name, e.dept, t12(S.att[ds][e.id].in)]); })); return [['Date', 'Employee', 'Department', 'Punch in'], out]; }],
+  payreg: ['Salary register', 'Earnings and deductions for the month', k => [['Code', 'Employee', 'Earned', 'PF', 'ESI', 'PT', 'TDS', 'Loan', 'Net'], active().map(e => { const r = payrollRow(e, k); return [e.code, e.name, inr(r.grossEarn), inr(r.pf), inr(r.esi), inr(r.pt), inr(r.tds), inr(r.loan), inr(r.net)]; })]],
+};
+VIEWS.reports = () => {
+  const months = payMonths(), k = months.includes(ui.q.rk) ? ui.q.rk : months[0], id = REPORTS[ui.q.rep] ? ui.q.rep : 'late';
+  const [name, desc, fn] = REPORTS[id]; const [h, rows] = fn(k);
+  return `${head('Reports', 'Pick a report, then copy it into a spreadsheet.', sel('rep-k', months.map(m => [m, monthLabel(m)]), k, 'data-chg="setq" data-key="rk" aria-label="Month"'))}
+  <div class="toolbar">${Object.entries(REPORTS).map(([key, [n]]) => `<button class="chip ${id === key ? 'on' : ''}" data-act="rep" data-v="${key}">${n}</button>`).join('')}</div>
+  <div class="card"><div class="card-head"><h2>${name}</h2><span class="sub">${desc} · ${monthLabel(k)}</span><div class="right"><button class="btn sm primary" data-act="repCopy">${ic('copy')}Copy as table</button></div></div>
+    ${rows.length ? `<div class="table-wrap"><table class="t" id="rep-table"><thead><tr>${h.map((x, i) => `<th class="${i > 1 ? 'r' : ''}">${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((x, i) => `<td class="${i > 1 ? 'r' : ''}">${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '<div class="empty">Nothing to report for this month.</div>'}</div>`;
+};
+ACT.rep = d => { ui.q.rep = d.v; render(true); };
+ACT.repCopy = () => { const t = $('#rep-table'); if (!t) return; copyText($$('tr', t).map(tr => $$('th,td', tr).map(c => c.textContent).join('\t')).join('\n'), 'Copied. Paste into Excel or Google Sheets.'); };
+
+/* ---------- staff app ---------- */
+VIEWS.staffapp = () => {
+  const self = SRV && SRV.me.emp && emp(SRV.me.emp) ? SRV.me.emp : null;
+  if (!active().length) return `${head('Staff App', '', '')}<div class="card"><div class="empty">Add employees first, then preview their phone app here.</div></div>`;
+  const id = SRV && SRV.me.role === 'staff' ? self : ui.q.app && emp(ui.q.app) ? ui.q.app : self || (active()[4] || active()[0]).id, e = emp(id), tab = ui.tab.app || 'home';
+  const rec = (S.att[TODAY_S] || {})[e.id] || {}, sh = shiftOf(e);
+  let screen = '';
+  if (tab === 'home') {
+    const inNow = rec.in && !rec.out;
+    screen = `<h2>Hi, ${esc(e.name.replace(/^Dr\. /, '').split(' ')[0])}</h2><p class="muted" style="margin-top:-8px">${DOW[TODAY.getDay()]}, ${TODAY.getDate()} ${MON[TODAY.getMonth()]} · ${esc(sh.name)} shift</p>
+      ${rec.leave ? `<div class="mini" style="text-align:center"><b>On ${esc(S.leaveTypes.find(t => t.id === rec.leave)?.name || 'leave')} today</b></div>` : e.perms.mobile ? `<button class="punch ${inNow ? 'out' : ''}" data-act="appPunch" data-id="${e.id}"><span>${inNow ? 'Punch out' : rec.out ? 'Punch in again' : 'Punch in'}<small>${e.perms.geo ? 'Inside ' + esc(campusOf(e).name) : 'From anywhere'}</small></span></button>` : `<div class="mini" style="text-align:center"><b>Punch at a campus terminal</b><p class="muted" style="font-size:12.5px">Mobile punching is switched off for you. Use face or your ID card.</p></div>`}
+      <div class="mini" style="display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;gap:6px"><div><small class="muted">In</small><br><b class="num">${t12(rec.in)}</b></div><div><small class="muted">Out</small><br><b class="num">${t12(rec.out)}</b></div><div><small class="muted">Worked</small><br><b class="num">${dur(worked(rec, TODAY_S))}</b></div></div>
+      <div class="mini"><b>Leave balance</b>${S.leaveTypes.filter(t => t.quota && eligible(e, t)).slice(0, 3).map(t => `<div style="display:flex;justify-content:space-between;margin-top:6px"><span class="muted">${esc(t.name)}</span><b class="num">${Math.max(0, t.quota - leaveUsed(e, t.id))}</b></div>`).join('')}</div>`;
+  } else if (tab === 'cal') {
+    const { days } = monthDays(monthKey(TODAY));
+    screen = `<h2>Calendar</h2><div class="mini">${days.slice().reverse().map(ds => { const s = dayStatus(e, ds), r = (S.att[ds] || {})[e.id] || {}; return `<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line-2)"><span class="mc bg-${s.tone}">${parseYmd(ds).getDate()}</span><span style="flex:1"><b style="font-size:13px">${esc(s.label)}</b><br><small class="muted num">${r.in ? t12(r.in) + ' – ' + t12(r.out) : DOW[parseYmd(ds).getDay()]}</small></span></div>`; }).join('')}</div>`;
+  } else if (tab === 'leave') {
+    const mine = S.requests.filter(r => r.emp === e.id);
+    screen = `<h2>Apply leave</h2><div class="mini" style="display:flex;flex-direction:column;gap:10px">${field('Leave type', sel('ap-type', S.leaveTypes.filter(t => eligible(e, t) && t.id !== 'CO').map(t => [t.id, t.name]), 'CL'))}<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${field('From', inp('ap-from', ymd(addDays(TODAY, 1)), 'date'))}${field('To', inp('ap-to', ymd(addDays(TODAY, 1)), 'date'))}</div>${field('Reason', inp('ap-reason', '', 'text', 'placeholder="Short reason"'))}<button class="btn primary" data-act="appLeave" data-id="${e.id}">Send request</button></div>
+      ${mine.length ? `<div class="mini"><b>My requests</b>${mine.map(r => `<div style="display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:12.5px"><span>${r.kind === 'leave' ? esc(r.type) + ' · ' + niceShort(r.from) : r.kind === 'advance' ? 'Advance' : 'Correction'}</span>${pill(r.status, r.status === 'approved' ? 'g' : r.status === 'rejected' ? 'r' : 'o')}</div>`).join('')}</div>` : ''}`;
+  } else if (tab === 'news') {
+    const list = S.announcements.filter(a => a.status === 'Published' && (a.audience === 'All staff' || a.audience === e.cat || a.audience === e.dept || (a.audience === 'Hostel' && e.campus === 'hostel')));
+    screen = `<h2>Notices</h2>${list.map(a => `<div class="mini"><small class="muted">${nice(a.on)} · ${esc(a.cat)}</small><b style="display:block;margin:3px 0">${esc(a.title)}</b><p class="muted" style="font-size:12.5px">${esc(a.body)}</p></div>`).join('') || '<div class="mini muted">No notices for you.</div>'}
+      <b>Holidays</b>${S.holidays.filter(h => h.on && h.date >= TODAY_S).slice(0, 4).map(h => `<div class="mini" style="display:flex;justify-content:space-between"><span>${esc(h.name)}</span><span class="muted">${niceShort(h.date)}</span></div>`).join('')}`;
+  } else {
+    const k = payMonths()[1] || payMonths()[0], r = payrollRow(e, k), loans = S.loans.filter(l => l.emp === e.id && l.amount > l.paid);
+    screen = `<h2>Payslips</h2><div class="mini"><small class="muted">${monthLabel(k)}</small><div style="font-size:28px;font-weight:700;letter-spacing:-.03em" class="num">${inr(r.net)}</div><small class="muted">Net pay · ${e.salaryType === 'hourly' ? r.hours + ' hours' : r.paidDays + ' paid days'}</small><div style="margin-top:10px"><button class="btn sm tint" data-act="slip" data-id="${e.id}" data-k="${k}">View payslip</button></div></div>
+      ${loans.length ? `<div class="mini"><b>My loans</b>${loans.map(l => `<div style="display:flex;justify-content:space-between;margin-top:6px"><span class="muted">${esc(l.name)}</span><b class="num">${inr(l.amount - l.paid)} left</b></div>`).join('')}</div>` : ''}
+      <div class="mini"><button class="btn sm" data-act="appAdvance" data-id="${e.id}">Ask for salary advance</button></div>`;
+  }
+  const tabsHtml = [['home', 'Today', 'home'], ['cal', 'Calendar', 'cal'], ['leave', 'Leave', 'leaf'], ['news', 'Notices', 'mega'], ['pay', 'Pay', 'rupee']].map(([k, l, i]) => `<button class="${tab === k ? 'on' : ''}" data-act="tab" data-key="app" data-v="${k}">${ic(i)}${l}</button>`).join('');
+  return `${head('Staff App', 'What every employee sees on their phone. Actions here behave as they would in the real app.', '')}
+  <div class="phone-stage"><div class="phone"><div class="phone-screen"><div class="phone-notch"><i></i></div><div class="phone-body">${screen}</div><div class="phone-tabs">${tabsHtml}</div></div></div>
+    ${SRV && SRV.me.role === 'staff' ? '' : `<div class="card" style="flex:1;min-width:260px;max-width:440px"><div class="card-head"><h2>Preview as</h2></div><div class="card-body" style="display:flex;flex-direction:column;gap:12px">${sel('app-emp', empOptions(), id, 'data-chg="setq" data-key="app" aria-label="Employee"')}
+      <div class="inset"><div class="row"><div class="l"><b>Mobile punching</b><span>Lets this person punch from the app</span></div>${sw(`data-chg="perm2" data-id="${e.id}" data-p="mobile"`, e.perms.mobile)}</div><div class="row"><div class="l"><b>Only inside campus</b><span>${esc(campusOf(e).name)}, ${campusOf(e).radius} m radius</span></div>${sw(`data-chg="perm2" data-id="${e.id}" data-p="geo"`, e.perms.geo)}</div></div>
+      <p class="muted">Leave requests and advances sent from here appear under Approvals. Punches appear on the dashboard straight away.</p></div></div>`}</div>`;
+};
+ACT.perm2 = (d, el) => { emp(d.id).perms[d.p] = el.checked; save(); render(true); };
+ACT.appPunch = d => {
+  if (SRV && SRV.me.emp === d.id) return SRV.punch();
+  const day = (S.att[TODAY_S] = S.att[TODAY_S] || {}); const r = day[d.id]; const now = fromMin(Math.max(NOW_MIN, r && r.in ? toMin(r.in) + 1 : 0));
+  if (!r || !r.in) day[d.id] = { in: now, out: '', brk: 0, src: 'mobile' }; else if (!r.out) { r.out = now; r.onBreak = false; } else { r.out = ''; }
+  commit(day[d.id].out ? 'Punched out' : 'Punched in', `${emp(d.id).name} punched ${day[d.id].out ? 'out' : 'in'} from the staff app`);
+};
+ACT.appLeave = d => { const from = val('ap-from'), to = val('ap-to'); if (!from || !to || to < from) { toast('Pick a valid date range'); return; } S.requests.unshift({ id: 'r' + uid(), kind: 'leave', emp: d.id, type: val('ap-type'), from, to, reason: val('ap-reason') || 'Not specified', status: 'pending', on: TODAY_S }); commit('Request sent for approval', `${emp(d.id).name} applied for leave`); };
+ACT.appAdvance = d => openSheet('Ask for salary advance', `${field('Amount (₹)', inp('adv-amt', 5000, 'number', 'min="500" step="500"'))}${field('Reason', inp('adv-r', ''))}`, `<button class="btn" data-act="close">Cancel</button><button class="btn primary" data-act="appAdvSave" data-id="${d.id}">Send</button>`);
+ACT.appAdvSave = d => { const a = +val('adv-amt'); if (!a) { toast('Enter an amount'); return; } S.requests.unshift({ id: 'r' + uid(), kind: 'advance', emp: d.id, amount: a, reason: val('adv-r') || 'Not specified', status: 'pending', on: TODAY_S }); closeSheet(); commit('Request sent', `${emp(d.id).name} asked for a ${inr(a)} advance`); };
+
+/* ---------- roles ---------- */
+VIEWS.roles = () => {
+  const L = [['v', 'View'], ['c', 'Create'], ['e', 'Edit'], ['a', 'Approve']];
+  return `${head('Roles & Access', 'Decide what each role can see and change. Tap a letter to switch it.', '')}
+  <div class="toolbar">${L.map(([k, l]) => `<span class="pill bg-b">${k.toUpperCase()} · ${l}</span>`).join('')}</div>
+  <div class="card"><div class="table-wrap" style="border-radius:var(--r-lg)"><table class="t"><thead><tr><th class="stick">Module</th>${S.roles.map(r => `<th class="c">${esc(r.name)}<span class="th-sub">${r.users} ${r.users === 1 ? 'user' : 'users'}</span></th>`).join('')}</tr></thead><tbody>
+    ${S.modules.map(m => `<tr><td class="stick"><b>${esc(m)}</b></td>${S.roles.map(r => `<td class="c"><span class="wk">${L.map(([k, l]) => `<button class="${(r.p[m] || '').includes(k) ? 'on' : ''}" data-act="perm3" data-r="${r.id}" data-m="${esc(m)}" data-k="${k}" title="${l}" aria-pressed="${(r.p[m] || '').includes(k)}">${k.toUpperCase()}</button>`).join('')}</span></td>`).join('')}</tr>`).join('')}
+  </tbody></table></div></div>`;
+};
+ACT.perm3 = d => { const r = S.roles.find(x => x.id === d.r); let p = r.p[d.m] || ''; p = p.includes(d.k) ? p.replace(d.k, '') : p + d.k; if (d.k !== 'v' && p && !p.includes('v')) p += 'v'; if (d.k === 'v' && !p.includes('v')) p = ''; r.p[d.m] = p; save(); render(true); };
+
+/* ---------- activity ---------- */
+VIEWS.activity = () => {
+  const when = t => { const m = Math.round((Date.now() - t) / 6e4); return m < 1 ? 'Just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; };
+  return `${head('Activity Log', 'Every change made in Rollcall, newest first.', '')}<div class="card"><div class="card-body" style="padding-top:8px">${S.log.map(l => `<div class="list-row"><span class="avatar" style="background:hsl(${hue(l.who)} 40% 50%)">${esc(initials(l.who))}</span><div class="mid"><b>${esc(l.what)}</b><span>${esc(l.who)}</span></div><span class="muted num" style="white-space:nowrap">${when(l.t)}</span></div>`).join('')}</div></div>`;
+};
+
+/* ---------- settings ---------- */
+VIEWS.setup = () => {
+  const c = S.college, r = S.rules;
+  return `${head('Settings', 'College details, attendance rules and payslip options.', '')}
+  <div class="grid cols-eq">
+    <div class="card"><div class="card-head"><h2>College</h2></div><div class="card-body" style="display:flex;flex-direction:column;gap:12px">
+      ${field('College name', inp('st-name', c.name))}${field('Address', inp('st-addr', c.address))}<div class="form-grid">${field('Phone', inp('st-phone', c.phone, 'tel'))}${field('Email', inp('st-email', c.email, 'email'))}</div>${field('Academic year', inp('st-year', c.year))}
+      <button class="btn primary" data-act="collegeSave" style="align-self:flex-start">Save</button></div></div>
+    <div class="card"><div class="card-head"><h2>Attendance rules</h2></div><div class="card-body"><div class="inset">
+      ${[['fullHours', 'Full day after', 'hours worked', 1, 12], ['halfHours', 'Half day after', 'hours worked', 1, 8], ['grace', 'Grace time', 'minutes after shift start', 0, 60], ['lateAllowed', 'Late marks allowed', 'per month before a fine', 0, 10], ['latePenalty', 'Fine per extra late mark', 'rupees', 0, 2000]].map(([k, t, s, mn, mx]) => `<div class="row"><div class="l"><b>${t}</b><span>${s}</span></div><input class="inp num" type="number" id="rule-${k}" style="width:84px" min="${mn}" max="${mx}" value="${r[k]}" data-chg="ruleSet" data-k="${k}"></div>`).join('')}
+      <div class="row"><div class="l"><b>Auto punch-out</b><span>Close open punches at shift end</span></div>${sw('data-chg="ruleBool" data-k="autoPunchOut"', r.autoPunchOut)}</div>
+      <div class="row"><div class="l"><b>Overtime for support staff</b><span>Paid at the hourly rate past shift end</span></div>${sw('data-chg="ruleBool" data-k="otForSupport"', r.otForSupport)}</div></div></div></div>
+    <div class="card"><div class="card-head"><h2>Campuses</h2><span class="sub">Geofence radius for mobile punching</span></div><div class="card-body"><div class="inset">
+      ${S.campuses.map(cp => `<div class="row campus-row"><span class="pill bg-b">${ic('pin')}</span><div class="l"><b>${esc(cp.name)}</b><span>${cp.geo ? 'Geofence on' : 'Geofence off'}</span></div><span class="ctl"><input class="inp num" type="number" style="width:78px" min="25" max="2000" value="${cp.radius}" data-chg="campusR" data-id="${cp.id}" aria-label="Radius in metres"><span class="muted">m</span>${sw(`data-chg="campusGeo" data-id="${cp.id}"`, cp.geo)}${SRV ? `<button class="btn sm" data-act="campusLoc" data-id="${cp.id}">${cp.lat != null ? 'Location set' : 'Set location'}</button>` : ''}</span></div>`).join('')}</div></div></div>
+    <div class="card"><div class="card-head"><h2>Payslips</h2></div><div class="card-body"><div class="inset">
+      <div class="row"><div class="l"><b>Release payslips automatically</b><span>Staff see them as soon as payroll is marked paid</span></div>${sw('data-chg="slipSet" data-k="autoRelease"', S.payslip.autoRelease)}</div>
+      <div class="row"><div class="l"><b>Show loan details</b><span>Print active loans on the payslip</span></div>${sw('data-chg="slipSet" data-k="showLoan"', S.payslip.showLoan)}</div>
+      <div class="row"><div class="l"><b>Show leave balance</b></div>${sw('data-chg="slipSet" data-k="showLeave"', S.payslip.showLeave)}</div></div>
+      ${SRV ? '' : `<div style="margin-top:18px;display:flex;flex-direction:column;gap:8px"><b>Example data</b><p class="muted">The staff, punches and payroll shown are examples. Changes are kept in this browser only.</p><button class="btn danger" data-act="resetAsk" style="align-self:flex-start">Reset to example data</button></div>`}</div></div>
+  </div>`;
+};
+ACT.collegeSave = () => { Object.assign(S.college, { name: val('st-name') || 'Your College', address: val('st-addr'), phone: val('st-phone'), email: val('st-email'), year: val('st-year') }); commit('Saved', 'Updated college details'); };
+ACT.ruleSet = (d, el) => { S.rules[d.k] = Math.max(0, +el.value || 0); save(); toast('Rule saved'); };
+ACT.ruleBool = (d, el) => { S.rules[d.k] = el.checked; save(); };
+ACT.campusR = (d, el) => { S.campuses.find(c => c.id === d.id).radius = +el.value || 100; save(); };
+ACT.campusGeo = (d, el) => { S.campuses.find(c => c.id === d.id).geo = el.checked; save(); render(true); };
+ACT.slipSet = (d, el) => { S.payslip[d.k] = el.checked; save(); };
+ACT.resetAsk = () => openSheet('Reset everything?', '<p>All your changes will be replaced with the example data.</p>', '<button class="btn" data-act="close">Cancel</button><button class="btn danger" data-act="resetYes">Reset</button>');
+ACT.resetYes = () => { try { localStorage.removeItem(STORE_KEY); } catch (e) {} S = seedState(); S.seedDay = TODAY_S; closeSheet(); render(); toast('Example data restored'); };
+
+ACT.setv = d => { ui.q[d.key] = d.v; render(true); };
+
+/* ---------- boot ---------- */
+
+
+/* Server mode: sign-in, live sync with the Rollcall server, role-based menus, users, device setup.
+   When the page is opened as a plain file or published page there is no server, and the app keeps
+   working on its own with browser storage. */
+const VIEW_MOD = { dashboard: 'Attendance', employees: 'Employees', attendance: 'Attendance', shifts: 'Shifts & roster', leave: 'Leave & holidays', approvals: 'Approvals', payroll: 'Payroll', loans: 'Loans & advances', idcards: 'ID cards & devices', notices: 'Announcements', letters: 'Employees', reports: 'Reports', roles: 'Settings', activity: 'Settings', setup: 'Settings' };
+const ROLE_NAMES = { principal: 'Principal', hr: 'HR Administrator', accounts: 'Accounts Officer', hod: 'Head of Department', staff: 'Staff (self-service)' };
+const SYNC_COLL = { employees: 'id', requests: 'id', loans: 'id', announcements: 'id', shifts: 'id', roles: 'id', devices: 'id', campuses: 'id', holidays: 'date', leaveTypes: 'id', runs: 'month' };
+const SKIP = new Set(['att', 'log', 'touched', 'seedDay', 'v', 'nextCode']);
+const clone = x => JSON.parse(JSON.stringify(x));
+
+async function api(method, url, body) {
+  const r = await fetch(url, { method, credentials: 'same-origin', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'X-Rollcall': '1' }, body: body ? JSON.stringify(body) : undefined });
+  let j = {}; try { j = await r.json(); } catch (e) {}
+  if (r.status === 401 && url !== '/api/login') { location.reload(); throw new Error('Signed out'); }
+  if (!r.ok) { const err = new Error(j.error || `The server answered ${r.status}.`); err.status = r.status; throw err; }
+  return j;
+}
+
+function diffState(a, b) {
+  const p = { set: {}, coll: {}, att: [], log: [] }; let n = 0;
+  for (const k of Object.keys(b)) {
+    if (SKIP.has(k)) continue;
+    const idk = SYNC_COLL[k];
+    if (idk) {
+      const old = new Map((a[k] || []).map(x => [x[idk], JSON.stringify(x)]));
+      const up = (b[k] || []).filter(x => old.get(x[idk]) !== JSON.stringify(x));
+      const keep = new Set((b[k] || []).map(x => x[idk]));
+      const rm = [...old.keys()].filter(id => !keep.has(id));
+      if (up.length || rm.length) { p.coll[k] = { up, rm }; n++; }
+    } else if (JSON.stringify(a[k]) !== JSON.stringify(b[k])) { p.set[k] = b[k]; n++; }
+  }
+  const days = new Set([...Object.keys(a.att || {}), ...Object.keys(b.att || {})]);
+  for (const d of days) {
+    const x = (a.att || {})[d] || {}, y = (b.att || {})[d] || {};
+    for (const e of new Set([...Object.keys(x), ...Object.keys(y)])) if (JSON.stringify(x[e]) !== JSON.stringify(y[e])) { p.att.push([d, e, y[e] || null]); n++; }
+  }
+  const first = (a.log || [])[0], cut = first ? (b.log || []).findIndex(l => l.t === first.t && l.what === first.what) : (b.log || []).length;
+  p.log = (b.log || []).slice(0, cut < 0 ? 0 : cut); n += p.log.length;
+  return n ? p : null;
+}
+
+function makeServer(user, state, version) {
+  const srv = { me: user, version, synced: clone(state), timer: 0, busy: false, users: null, devStatus: null };
+  srv.schedule = () => { clearTimeout(srv.timer); srv.timer = setTimeout(srv.flush, 350); };
+  srv.flush = async () => {
+    if (srv.busy) { srv.schedule(); return; }
+    const p = diffState(srv.synced, S); if (!p) return;
+    srv.busy = true; const snap = clone(S);
+    try {
+      const r = await api('POST', '/api/patch', p);
+      srv.synced = snap; const expected = srv.version + 1; srv.version = r.version;
+      if (r.version !== expected) await srv.pull(true);
+    } catch (e) { if (e.message !== 'Signed out') { toast(e.message); srv.busy = false; await srv.pull(true, true); } }
+    srv.busy = false;
+  };
+  srv.pull = async (force, revert) => {
+    if (!revert && (srv.busy || srv.timer && diffState(srv.synced, S))) return;
+    if (!force && $('#sheet').classList.contains('on')) return;
+    try {
+      const r = await api('GET', '/api/state?v=' + (revert ? -1 : srv.version));
+      if (r.same) return;
+      S = r.state; srv.synced = clone(r.state); srv.version = r.version; render(true);
+    } catch (e) {}
+  };
+  srv.punch = () => {
+    const go = async (lat, lng) => {
+      try { const r = await api('POST', '/api/punch', { lat, lng }); toast(r.action === 'duplicate' ? 'Already punched a moment ago' : `Punched ${r.action} at ${t12(r.time)}`); await srv.pull(true); }
+      catch (e) { toast(e.message); }
+    };
+    const e = emp(srv.me.emp);
+    if (e && e.perms.geo && navigator.geolocation) navigator.geolocation.getCurrentPosition(pos => go(pos.coords.latitude, pos.coords.longitude), () => go(null, null), { enableHighAccuracy: true, timeout: 10000 });
+    else go(null, null);
+  };
+  return srv;
+}
+
+/* ---------- sign-in ---------- */
+function loginScreen(msg) {
+  document.getElementById('app').className = '';
+  document.getElementById('app').innerHTML = `<div class="login"><div class="grad-host login-grad" id="login-grad"></div><form class="login-card" id="login-form" novalidate>
+    <span class="login-logo" id="login-logo"><span class="brand-mark" style="width:56px;height:56px;border-radius:15px">${ic('cap')}</span></span>
+    <h1>Sign in to Rollcall</h1><p class="muted">Staff attendance, leave and payroll for your college.</p>
+    <input class="inp" id="lg-email" type="email" autocomplete="username" placeholder="Email" required>
+    <input class="inp" id="lg-pass" type="password" autocomplete="current-password" placeholder="Password" required>
+    <p class="login-err" id="lg-err" ${msg ? '' : 'hidden'}>${esc(msg || '')}</p>
+    <button class="btn primary" type="submit" id="lg-go">Sign in</button></form></div>`;
+  $('#lg-email').focus(); mountGradient($('#login-grad'), 'login'); loginExtras();
+  $('#login-form').addEventListener('submit', async ev => {
+    ev.preventDefault(); const btn = $('#lg-go'); btn.disabled = true; btn.textContent = 'Signing in…';
+    try { const r = await api('POST', '/api/login', { email: val('lg-email'), password: $('#lg-pass').value }); await startServer(r.user); }
+    catch (e) { const el = $('#lg-err'); el.hidden = false; el.textContent = e.message; btn.disabled = false; btn.textContent = 'Sign in'; }
+  });
+}
+/* Liquid-glass card and liquid-metal logo, once the gradient script is in. Both fall back to the plain card and mark. */
+let loginStops = [];
+function loginExtras() {
+  loadGradient().then(G => {
+    const wrap = $('.login'), card = $('#login-form'), logo = $('#login-logo');
+    if (!G || !G.supported || !wrap || !card || !card.isConnected) return;
+    if (G.logo && logo) { const stop = G.logo(logo); if (stop) { logo.classList.add('liquid'); loginStops.push(stop); } }
+    if (G.glass && matchMedia('(min-height: 600px) and (min-width: 420px)').matches) {
+      loginStops.push(G.glass(wrap, card)); wrap.classList.add('glassy');
+    }
+  });
+}
+function stopLoginExtras() { loginStops.forEach(f => { try { f(); } catch (e) {} }); loginStops = []; }
+ACT.logout = async () => { try { await api('POST', '/api/logout'); } catch (e) {} location.hash = ''; location.reload(); };
+
+let listening = false;
+/* Use the college's clock (the server's time zone), whatever zone this browser is in. */
+let SERVER_TZ = null;
+function collegeNow() {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: SERVER_TZ || undefined, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map(p => [p.type, p.value]));
+  return { day: `${parts.year}-${parts.month}-${parts.day}`, min: +parts.hour * 60 + +parts.minute };
+}
+async function startServer(user) {
+  const st = await api('GET', '/api/state');
+  const lg = $('#login-grad'); if (lg && lg._stop) lg._stop(); stopLoginExtras();
+  document.getElementById('app').className = 'app';
+  S = st.state; SRV = makeServer(user, st.state, st.version);
+  const c0 = collegeNow(); TODAY = parseYmd(c0.day); TODAY_S = c0.day; NOW_MIN = c0.min;
+  const tick = () => { const c = collegeNow(); NOW_MIN = c.min; if (c.day !== TODAY_S) location.reload(); };
+  navAllowed = v => {
+    if (user.role === 'staff') return v === 'staffapp';
+    if (v === 'staffapp') return true;
+    const r = S.roles.find(x => x.id === user.role);
+    return !!(r && (r.p[VIEW_MOD[v]] || '').includes('v'));
+  };
+  shell();
+  $('#who-name').textContent = user.name; $('#who-role').textContent = ROLE_NAMES[user.role] || user.role; $('#who-av').textContent = initials(user.name); $('#who-av').style.background = `hsl(${hue(user.name)} 45% 32%)`; $('#logout-btn').hidden = false;
+  if (!listening) { window.addEventListener('hashchange', go); listening = true; }
+  go();
+  setInterval(() => SRV.pull(false), 8000);
+  setInterval(() => { tick(); if (ui.view === 'dashboard' && !$('#sheet').classList.contains('on') && !document.activeElement.closest('#content')) render(true); }, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) SRV.pull(false); });
+}
+
+/* ---------- users (Roles & Access) ---------- */
+const baseRoles = VIEWS.roles;
+VIEWS.roles = () => {
+  if (!SRV) return baseRoles();
+  if (!SRV.users) { api('GET', '/api/users').then(r => { SRV.users = r.users; if (ui.view === 'roles') render(true); }).catch(e => toast(e.message)); }
+  const list = SRV.users || [];
+  return baseRoles() + `<div class="card"><div class="card-head"><h2>Users</h2><span class="sub">Who can sign in, and with which role</span><div class="right"><button class="btn sm primary" data-act="userForm">${ic('plus')}Add user</button></div></div>
+    ${SRV.users ? `<div class="table-wrap"><table class="t"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Linked staff record</th><th>Status</th><th></th></tr></thead><tbody>
+    ${list.map(u => `<tr><td><b>${esc(u.name)}</b>${u.id === SRV.me.id ? ' <span class="pill bg-b">You</span>' : ''}</td><td>${esc(u.email)}</td><td>${esc(ROLE_NAMES[u.role] || u.role)}</td><td>${u.emp && emp(u.emp) ? esc(emp(u.emp).name) : '<span class="muted">–</span>'}</td><td>${u.active ? pill('Active', 'g') : pill('Disabled', 'r')}</td><td><button class="btn sm" data-act="userForm" data-id="${u.id}">Edit</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Loading users…</div>'}</div>`;
+};
+ACT.userForm = d => {
+  const u = d.id ? SRV.users.find(x => x.id === +d.id) : { name: '', email: '', role: 'staff', emp: '', active: true };
+  openSheet(d.id ? 'Edit user' : 'Add user', `<div class="form-grid">${field('Name', inp('us-name', u.name), true)}${field('Email', inp('us-email', u.email, 'email', d.id ? 'disabled' : ''), true)}
+    ${field('Role', sel('us-role', S.roles.map(r => [r.id, r.name]), u.role))}${field('Linked staff record', sel('us-emp', [['', 'None'], ...S.employees.map(e => [e.id, `${e.name} · ${e.code}`])], u.emp || ''))}
+    ${field(d.id ? 'New password (leave empty to keep)' : 'Password', inp('us-pass', '', 'password', 'autocomplete="new-password" placeholder="At least 8 characters"'), true)}</div>
+    <p class="muted">Staff with the self-service role see only their own attendance, leave and payslips. Link them to their staff record.</p>
+    ${d.id ? `<div class="inset"><div class="row"><div class="l"><b>Can sign in</b><span>Switch off to block this login</span></div>${sw('id="us-active"', u.active)}</div></div>` : ''}`,
+    `<button class="btn" data-act="close">Cancel</button><button class="btn primary" data-act="userSave" data-id="${d.id || ''}">${d.id ? 'Save' : 'Create login'}</button>`);
+};
+ACT.userSave = async d => {
+  const body = { name: val('us-name'), role: val('us-role'), emp: val('us-emp') || null };
+  const pw = $('#us-pass').value;
+  try {
+    if (d.id) { if (pw) body.password = pw; body.active = $('#us-active').checked; await api('PATCH', '/api/users?id=' + d.id, body); }
+    else await api('POST', '/api/users', { ...body, email: val('us-email'), password: pw });
+    closeSheet(); SRV.users = null; toast(d.id ? 'User saved' : 'Login created'); await SRV.pull(true); render(true);
+  } catch (e) { toast(e.message); }
+};
+
+/* ---------- devices (ID Cards & Devices) ---------- */
+const baseId = VIEWS.idcards;
+VIEWS.idcards = () => {
+  const html = baseId();
+  if (!SRV || (ui.tab.id || 'enrol') !== 'devices') return html;
+  if (!SRV.devStatus) api('GET', '/api/device-status').then(r => { SRV.devStatus = r; if (ui.view === 'idcards') render(true); }).catch(() => {});
+  const st = SRV.devStatus || { keys: {}, recent: [] }, host = location.origin;
+  return html + `<div class="card"><div class="card-head"><h2>Connect terminals</h2><div class="right"><button class="btn sm primary" data-act="devForm">${ic('plus')}Add device</button></div></div><div class="card-body" style="display:flex;flex-direction:column;gap:14px">
+    <div class="table-wrap" style="border:1px solid var(--line-2);border-radius:var(--r-md)"><table class="t"><thead><tr><th>Device</th><th>Serial number (ADMS)</th><th>API key</th><th></th></tr></thead><tbody>
+    ${S.devices.map(dv => `<tr><td><b>${esc(dv.name)}</b><br><small class="muted">${esc(dv.kind)}</small></td><td class="num">${dv.sn ? esc(dv.sn) : '<span class="muted">Not set</span>'}</td><td>${st.keys[dv.id] ? pill('Issued', 'g') : pill('None', 'n')}</td><td style="display:flex;gap:6px"><button class="btn sm" data-act="devForm" data-id="${dv.id}">Edit</button><button class="btn sm tint" data-act="devKey" data-id="${dv.id}">${st.keys[dv.id] ? 'New key' : 'Create key'}</button></td></tr>`).join('') || '<tr><td colspan="4" class="muted">No devices yet.</td></tr>'}</tbody></table></div>
+    <div class="inset"><div class="row"><div class="l"><b>ZKTeco, eSSL and other ADMS terminals</b><span>On the device: Comm → Cloud Server Setting. Server address <code>${esc(location.hostname)}</code>, port <code>${esc(location.port || (location.protocol === 'https:' ? '443' : '80'))}</code>. Then type the device’s serial number on its record here. The staff code on the terminal must match the staff code in Rollcall.</span></div></div>
+    <div class="row"><div class="l"><b>Other terminals and integrations</b><span>POST <code>${esc(host)}/api/device/punch</code> with header <code>X-Device-Key</code> and a body like <code>{"card":"04:A1:B2:C3","time":"2026-12-07T09:31:00"}</code> or <code>{"code":1004}</code>. Send <code>{"punches":[…]}</code> to upload punches held offline.</span></div></div></div>
+    ${st.recent.length ? `<div><div class="group-title" style="margin-bottom:6px">Latest punches received</div><div class="table-wrap"><table class="t"><thead><tr><th>Time</th><th>Employee</th><th>From</th><th>Result</th></tr></thead><tbody>${st.recent.slice(0, 12).map(p => `<tr><td class="num">${new Date(p.at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</td><td>${p.emp && emp(p.emp) ? esc(emp(p.emp).name) : '<span class="muted">Unknown card or code</span>'}</td><td>${esc(p.device || p.src)}</td><td>${pill(p.result, p.result === 'in' ? 'g' : p.result === 'out' ? 'b' : 'o')}</td></tr>`).join('')}</tbody></table></div></div>` : ''}</div></div>`;
+};
+ACT.devForm = d => {
+  const dv = d.id ? S.devices.find(x => x.id === d.id) : { name: '', kind: 'Face + RFID terminal', campus: S.campuses[0].id, sn: '' };
+  openSheet(d.id ? 'Edit device' : 'Add device', `<div class="form-grid">${field('Name', inp('dv-name', dv.name, 'text', 'placeholder="e.g. Main Gate"'), true)}${field('Type', sel('dv-kind', ['Face + RFID terminal', 'RFID card reader', 'Face terminal', 'Fingerprint + RFID'], dv.kind))}${field('Campus', sel('dv-campus', S.campuses.map(c => [c.id, c.name]), dv.campus))}${field('Serial number (for ADMS push)', inp('dv-sn', dv.sn || '', 'text', 'placeholder="Printed on the device, e.g. CQZ7231260012"'), true)}</div>`,
+    `${d.id ? `<button class="btn danger" data-act="devDel" data-id="${d.id}">Remove</button>` : ''}<button class="btn primary" data-act="devSave" data-id="${d.id || ''}">Save</button>`);
+};
+ACT.devSave = d => { const name = val('dv-name'); if (!name) { toast('Give the device a name'); return; } let dv = d.id ? S.devices.find(x => x.id === d.id) : null; if (!dv) { dv = { id: 'd' + uid(), online: false, sync: 0, pending: 0 }; S.devices.push(dv); } Object.assign(dv, { name, kind: val('dv-kind'), campus: val('dv-campus'), sn: val('dv-sn') }); SRV.devStatus = null; closeSheet(); commit('Device saved', `Saved device ${name}`); };
+ACT.devDel = d => { const dv = S.devices.find(x => x.id === d.id); S.devices = S.devices.filter(x => x.id !== d.id); closeSheet(); commit('Device removed', `Removed device ${dv.name}`); };
+ACT.devKey = async d => {
+  await SRV.flush();
+  try { const r = await api('POST', '/api/device-key?id=' + encodeURIComponent(d.id)); SRV.devStatus = null;
+    openSheet('Device key', `<p>Enter this key in the terminal or integration. It is shown only once; creating a new key stops the old one working.</p><div class="paper num" style="word-break:break-all;font-size:14px" id="dev-key">${esc(r.key)}</div>`, `<button class="btn primary" data-act="copyKey">${ic('copy')}Copy key</button>`); render(true);
+  } catch (e) { toast(e.message); }
+};
+ACT.copyKey = () => copyText($('#dev-key').textContent, 'Key copied');
+
+/* ---------- campus location for geofenced mobile punching ---------- */
+ACT.campusLoc = d => {
+  const c = S.campuses.find(x => x.id === d.id);
+  openSheet(`${c.name} location`, `<p class="muted">Staff with “only inside campus” on can punch from the app within ${c.radius} m of this point.</p><div class="form-grid">${field('Latitude', inp('cl-lat', c.lat ?? '', 'number', 'step="any"'))}${field('Longitude', inp('cl-lng', c.lng ?? '', 'number', 'step="any"'))}</div><button class="btn tint" data-act="campusHere">${ic('pin')}Use my current location</button>`,
+    `<button class="btn primary" data-act="campusLocSave" data-id="${c.id}">Save</button>`);
+};
+ACT.campusHere = () => { if (!navigator.geolocation) { toast('This browser cannot share location'); return; } navigator.geolocation.getCurrentPosition(p => { $('#cl-lat').value = p.coords.latitude.toFixed(6); $('#cl-lng').value = p.coords.longitude.toFixed(6); }, () => toast('Location was not shared')); };
+ACT.campusLocSave = d => { const c = S.campuses.find(x => x.id === d.id), lat = parseFloat(val('cl-lat')), lng = parseFloat(val('cl-lng')); if (isNaN(lat) || isNaN(lng)) { toast('Enter both latitude and longitude'); return; } c.lat = lat; c.lng = lng; closeSheet(); commit('Location saved', `Set location of ${c.name}`); };
+
+/* ---------- boot ---------- */
+(async () => {
+  try { const t = localStorage.getItem('rollcall-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  let me = null;
+  if (location.protocol.startsWith('http')) { try { const r = await fetch('/api/me', { cache: 'no-store', credentials: 'same-origin' }); if (r.ok) { const j = await r.json(); if (j && j.server === 'rollcall') me = j; } } catch (e) {} }
+  if (!me) { shell(); window.addEventListener('hashchange', go); go(); return; }
+  SERVER_TZ = me.tz || null; AI_READY = !!me.ai;
+  if (!me.user) return loginScreen();
+  try { await startServer(me.user); } catch (e) { loginScreen(e.message); }
+})();
+
+</script>

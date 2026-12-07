@@ -1,0 +1,3 @@
+[
+  { "check": "container-edges", "target": "section#hosting > div.mo-io__stage", "reason": "the stage is built by the dealt iris-opens moment itself (kit moments/iris-opens/moment.js, unedited); the host section is marked up exactly as its header comment shows, and the stage stays inside the section" }
+]
