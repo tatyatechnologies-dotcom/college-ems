@@ -1,0 +1,10 @@
+# Netlify builds the Next.js front end in web/ and publishes its static export.
+# There is no Rollcall server on Netlify, so /app runs in offline mode: example data saved in the visitor's browser.
+# For sign-in, roles and shared data, run server.js on your own machine or server (see README).
+[build]
+  base = "web"
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"

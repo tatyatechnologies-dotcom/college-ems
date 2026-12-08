@@ -30,6 +30,9 @@ switched on (the default) it also creates HR, Accounts, HOD and Staff logins tha
 Put it behind HTTPS (nginx, Caddy or a cloud load balancer) for real use. Sign-in cookies are marked
 `Secure` when the proxy sends `X-Forwarded-Proto: https`. Back up the `data/` folder.
 
+**Netlify:** connect the repository and `netlify.toml` does the rest (it builds `web/` and publishes `web/out`).
+There is no Rollcall server on Netlify, so the app runs in offline mode on example data saved in each visitor's browser.
+
 Opening `dist/index.html` directly (no server) runs the same app on example data saved in the browser.
 
 ## What the server adds
